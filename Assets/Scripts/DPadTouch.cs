@@ -17,6 +17,7 @@ public class DPadTouch : MonoBehaviour,
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (activePointerId != -1) return;
         activePointerId = eventData.pointerId;
         UpdateDirection(eventData);
     }
@@ -50,20 +51,10 @@ public class DPadTouch : MonoBehaviour,
 
         ClearDirections();
 
-        if (Mathf.Abs(x) < 0.08f && Mathf.Abs(y) < 0.08f) return;
-
-        if (Mathf.Abs(x) > Mathf.Abs(y))
-        {
-            MobileInput.SetDirection(
-                x > 0 ? MobileDirection.Right : MobileDirection.Left,
-                true);
-        }
-        else
-        {
-            MobileInput.SetDirection(
-                y > 0 ? MobileDirection.Up : MobileDirection.Down,
-                true);
-        }
+        MobileInput.SetDirection(MobileDirection.Right, x > .18f);
+        MobileInput.SetDirection(MobileDirection.Left, x < -.18f);
+        MobileInput.SetDirection(MobileDirection.Up, y > .18f);
+        MobileInput.SetDirection(MobileDirection.Down, y < -.18f);
     }
 
     private void ClearDirections()

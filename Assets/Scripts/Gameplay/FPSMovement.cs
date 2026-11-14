@@ -19,6 +19,8 @@ public class FPSMovement : MonoBehaviour
 
     [Header("Weapon Animation")]
     [SerializeField] private Animator weaponAnimator;
+    [SerializeField, Min(0f)] private float weaponCameraClearance = 0.6f;
+    [SerializeField, Range(.5f, 1.5f)] private float weaponViewScale = .85f;
 
     private static readonly int IsWalkingHash =
         Animator.StringToHash("IsWalking");
@@ -26,10 +28,25 @@ public class FPSMovement : MonoBehaviour
     private CharacterController controller;
     private float verticalVelocity;
     private float pitch;
+    private float lookReadyAt;
+    private void OnApplicationFocus(bool focused) { if (focused) lookReadyAt = Time.unscaledTime + .25f; }
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        // An unanimated parent keeps reload clips from overwriting this clearance.
+        if (weaponAnimator != null)
+        {
+            Transform weapon = weaponAnimator.transform;
+            var mount = new GameObject("Weapon Camera Clearance").transform;
+            mount.SetParent(weapon.parent, false);
+            weapon.SetParent(mount, false);
+            mount.localScale = Vector3.one * weaponViewScale;
+            Camera view = GetComponentInChildren<Camera>(true);
+            mount.position += (view != null ? view.transform.forward : mount.forward) * weaponCameraClearance;
+            // Keep the wrists below the frame after reducing the pistol's apparent size.
+            mount.localPosition += Vector3.down * .08f;
+        }
     }
 
     private void Start()
@@ -41,6 +58,7 @@ public class FPSMovement : MonoBehaviour
             return;
         }
 
+        lookReadyAt = Time.unscaledTime + .25f;
         pitch = cameraHolder.localEulerAngles.x;
 
         if (pitch > 180f)
@@ -52,6 +70,7 @@ public class FPSMovement : MonoBehaviour
 
     private void Update()
     {
+        if (GetComponent<PlayerLoadout>()?.ShopOpen == true) return;
         HandleMovement();
         HandleCameraLook();
         HandleCursor();
@@ -113,13 +132,14 @@ public class FPSMovement : MonoBehaviour
             Input.GetKey(KeyCode.D);
 
         bool isWalking =
-            keyboardWalking && controller.isGrounded;
+            (keyboardWalking || MobileInput.MoveInput.sqrMagnitude > .01f) && controller.isGrounded;
 
         weaponAnimator.SetBool(IsWalkingHash, isWalking);
     }
 
     private void HandleCameraLook()
     {
+        if (Time.unscaledTime < lookReadyAt) return;
         Vector2 touchDelta =
             MobileLookAreaTouch.ConsumeLookDelta();
 
@@ -131,7 +151,7 @@ public class FPSMovement : MonoBehaviour
             );
         }
 
-        if (Cursor.lockState == CursorLockMode.Locked)
+        if (!Application.isMobilePlatform && Cursor.lockState == CursorLockMode.Locked)
         {
             float mouseX =
                 Input.GetAxis("Mouse X") * mouseSensitivity;
@@ -145,6 +165,7 @@ public class FPSMovement : MonoBehaviour
 
     private void ApplyLook(float lookX, float lookY)
     {
+        if (GetComponent<PlayerLoadout>()?.Aiming == true) { lookX *= .4f; lookY *= .4f; }
         transform.Rotate(0f, lookX, 0f);
 
         pitch -= lookY;

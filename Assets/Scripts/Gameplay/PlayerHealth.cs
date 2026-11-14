@@ -1,90 +1,102 @@
-
+using Unity.Netcode;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : NetworkBehaviour
 {
-    [Header("Player Health")]
     public float maxHealth = 100f;
+    private readonly NetworkVariable<float> networkHealth = new NetworkVariable<float>(100f);
+    private float soloHealth;
+    private bool wasDead;
 
-    public float CurrentHealth { get; private set; }
-    public bool IsDead { get; private set; }
+    public float CurrentHealth => IsSpawned ? networkHealth.Value : soloHealth;
+    public bool IsDead => CurrentHealth <= 0f;
+    public bool IsLocalPlayerHealth => !IsSpawned || IsOwner;
+    public bool CanAct => !IsDead && !(WaveManager.Instance != null && WaveManager.Instance.RunEnded);
 
-    private void Awake()
+    private void Awake() { soloHealth = maxHealth; }
+
+    public override void OnNetworkSpawn()
     {
-        CurrentHealth = maxHealth;
-        IsDead = false;
+        networkHealth.OnValueChanged += OnHealthChanged;
+        if (IsServer) networkHealth.Value = maxHealth;
+        wasDead = IsDead;
+        ApplyControls();
     }
+
+    public override void OnNetworkDespawn()
+    {
+        networkHealth.OnValueChanged -= OnHealthChanged;
+    }
+
+    private void OnHealthChanged(float previous, float current) { ApplyControls(); }
 
     public void TakeDamage(float damage)
     {
-        if (IsDead || damage <= 0f)
-            return;
-
-        CurrentHealth = Mathf.Max(
-            0f, CurrentHealth - damage);
-
-        Debug.Log(
-            $"Player Health: {CurrentHealth}/{maxHealth}");
-
-        if (CurrentHealth <= 0f)
-            Die();
+        if (!CanAct || damage <= 0f || (IsSpawned && !IsServer)) return;
+        SetHealth(CurrentHealth - damage);
     }
 
     public void Heal(float amount)
     {
-        if (IsDead || amount <= 0f)
-            return;
-
-        float previousHealth = CurrentHealth;
-
-        CurrentHealth = Mathf.Min(
-            maxHealth,
-            CurrentHealth + amount);
-
-        Debug.Log(
-            $"Player healed: +{CurrentHealth - previousHealth} HP. " +
-            $"Health: {CurrentHealth}/{maxHealth}");
+        if (IsDead || amount <= 0f || (IsSpawned && !IsServer)) return;
+        SetHealth(CurrentHealth + amount);
     }
 
     public void RestoreFullHealth()
     {
-        if (IsDead)
-            return;
-
-        CurrentHealth = maxHealth;
-
-        Debug.Log(
-            "Player health restored: " + CurrentHealth);
+        if (IsDead || (IsSpawned && !IsServer)) return;
+        SetHealth(maxHealth);
     }
 
-    private void Die()
+    // Called by the host only after a teammate has cleared a non-final wave.
+    public void ReviveForNextWave()
     {
-        if (IsDead)
-            return;
+        if (!IsSpawned || !IsServer) return;
+        SetHealth(maxHealth);
+    }
 
-        IsDead = true;
+    private void SetHealth(float value)
+    {
+        value = Mathf.Clamp(value, 0f, maxHealth);
+        if (IsSpawned) networkHealth.Value = value;
+        else soloHealth = value;
+        ApplyControls();
+    }
 
-        FPSMovement movement =
-            GetComponent<FPSMovement>();
+    public void ApplyControls()
+    {
+        bool active = IsLocalPlayerHealth && CanAct;
+        FPSMovement movement = GetComponent<FPSMovement>();
+        if (movement != null) movement.enabled = active;
+        PistolRaycast solo = GetComponentInChildren<PistolRaycast>(true);
+        if (solo != null) solo.enabled = active && !IsSpawned;
+        CoOpPistolRaycast coop = GetComponentInChildren<CoOpPistolRaycast>(true);
+        if (coop != null) coop.enabled = active && IsSpawned;
 
-        if (movement != null)
-            movement.enabled = false;
+        if (IsLocalPlayerHealth)
+        {
+            if (!CanAct)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+            }
+            else if (wasDead)
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+        }
+        wasDead = IsDead;
+    }
 
-        PistolRaycast pistol =
-            GetComponentInChildren<PistolRaycast>();
-
-        if (pistol != null)
-            pistol.enabled = false;
-
-        CoOpPistolRaycast coOpPistol =
-            GetComponentInChildren<CoOpPistolRaycast>();
-
-        if (coOpPistol != null)
-            coOpPistol.enabled = false;
-
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        Debug.Log("GAME OVER - Player died.");
+    public static PlayerHealth FindLocalPlayer()
+    {
+        bool networked = NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
+        foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>())
+        {
+            if (networked ? health.IsSpawned && health.IsOwner : !health.IsSpawned)
+                return health;
+        }
+        return null;
     }
 }

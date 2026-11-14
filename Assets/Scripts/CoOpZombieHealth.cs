@@ -9,8 +9,8 @@ public class CoOpZombieHealth : NetworkBehaviour
     [SerializeField] private int killReward = 100;
 
     [Header("Kill Rewards")]
-    [SerializeField] private float healthReward = 15f;
-    [SerializeField] private int ammoReward = 3;
+    [SerializeField] private float healthReward = SurvivalBalance.KillHealing;
+    [SerializeField] private int ammoReward = SurvivalBalance.KillAmmo;
 
     private NetworkVariable<float> currentHealth =
         new NetworkVariable<float>(
@@ -25,13 +25,25 @@ public class CoOpZombieHealth : NetworkBehaviour
             NetworkVariableWritePermission.Server);
 
     public float CurrentHealth => currentHealth.Value;
-    public float MaxHealth => maxHealth;
+    private NetworkVariable<float> networkMaxHealth = new NetworkVariable<float>(100f);
+    public float MaxHealth => IsSpawned ? networkMaxHealth.Value : maxHealth;
     public int KillReward => killReward;
 
+    private readonly NetworkVariable<int> variant = new NetworkVariable<int>(0);
+    public void ConfigureVariant(int kind, float hp, int reward)
+    {
+        if (!IsServer) return;
+        ConfigureStats(hp,reward); variant.Value = kind;
+    }
+    void VariantChanged(int before, int after) { if (after != 0) GetComponent<ZombieAI>()?.ConfigureVariant(after); }
+    public override void OnNetworkDespawn() { variant.OnValueChanged -= VariantChanged; }
     public override void OnNetworkSpawn()
     {
+        variant.OnValueChanged += VariantChanged;
+        VariantChanged(0,variant.Value);
         if (IsServer)
         {
+            networkMaxHealth.Value = maxHealth;
             currentHealth.Value = maxHealth;
             isDead.Value = false;
         }
@@ -43,7 +55,10 @@ public class CoOpZombieHealth : NetworkBehaviour
             return;
 
         maxHealth = Mathf.Max(1f, health);
+        networkMaxHealth.Value = maxHealth;
         killReward = Mathf.Max(0, reward);
+        healthReward = SurvivalBalance.KillHealing;
+        ammoReward = SurvivalBalance.KillAmmo;
         currentHealth.Value = maxHealth;
     }
 
@@ -51,14 +66,12 @@ public class CoOpZombieHealth : NetworkBehaviour
     {
         if (!IsServer || isDead.Value || damage <= 0f)
             return;
+        ConfirmHitClientRpc(new ClientRpcParams { Send = new ClientRpcSendParams {
+            TargetClientIds = new ulong[] { attackerClientId } } });
 
         currentHealth.Value = Mathf.Max(
             0f,
             currentHealth.Value - damage);
-
-        Debug.Log(
-            $"{gameObject.name}: " +
-            $"{currentHealth.Value}/{maxHealth} HP");
 
         if (currentHealth.Value <= 0f)
             Die(attackerClientId);
@@ -77,9 +90,20 @@ public class CoOpZombieHealth : NetworkBehaviour
                 killReward);
         }
 
-        Debug.Log(
-            $"{gameObject.name} eliminated by client " +
-            $"{attackerClientId}. Reward: {killReward}");
+        float healthRestored = 0f;
+        // Health is authoritative on the host; only ammunition is awarded locally.
+        if (NetworkManager.ConnectedClients.TryGetValue(attackerClientId, out NetworkClient killer)
+            && killer.PlayerObject != null)
+        {
+            killer.PlayerObject.GetComponent<PlayerLoadout>()?.AwardCredits(killReward);
+            PlayerHealth killerHealth = killer.PlayerObject.GetComponent<PlayerHealth>();
+            if (killerHealth != null)
+            {
+                float before = killerHealth.CurrentHealth;
+                killerHealth.Heal(healthReward);
+                healthRestored = killerHealth.CurrentHealth - before;
+            }
+        }
 
         // Reward only the player who delivered the killing shot.
         ClientRpcParams target = new ClientRpcParams
@@ -91,50 +115,34 @@ public class CoOpZombieHealth : NetworkBehaviour
         };
 
         GiveKillerRewardClientRpc(
-            healthReward,
+            healthRestored,
             ammoReward,
+            killReward,
             target);
 
         NetworkObject.Despawn(true);
     }
 
     [ClientRpc]
+    private void ConfirmHitClientRpc(ClientRpcParams target = default)
+    {
+        PlayerHealthUI.Local?.ShowHit();
+    }
+
+    [ClientRpc]
     private void GiveKillerRewardClientRpc(
         float healthAmount,
         int ammoAmount,
+        int scoreAmount,
         ClientRpcParams clientRpcParams = default)
     {
         // This RPC is sent only to the client who got the kill.
         CoOpPistolRaycast pistol =
             CoOpPistolRaycast.LocalInstance;
 
-        if (pistol != null)
-        {
-            pistol.AddAmmoReward(ammoAmount);
-        }
-
-        PlayerHealth[] players =
-            FindObjectsByType<PlayerHealth>(
-                FindObjectsSortMode.None);
-
-        foreach (PlayerHealth player in players)
-        {
-            if (player == null)
-                continue;
-
-            NetworkObject playerNetworkObject =
-                player.GetComponent<NetworkObject>();
-
-            if (playerNetworkObject != null &&
-                playerNetworkObject.IsOwner)
-            {
-                player.Heal(healthAmount);
-                break;
-            }
-        }
-
-        Debug.Log(
-            $"CO-OP Kill Reward: +{healthAmount} HP, " +
-            $"+{ammoAmount} reserve bullets.");
+        int before = pistol != null ? pistol.ReserveAmmo : 0;
+        if (pistol != null) pistol.AddAmmoReward(ammoAmount);
+        PlayerHealthUI.Local?.ShowReward(scoreAmount, healthAmount,
+            pistol != null ? pistol.ReserveAmmo - before : 0);
     }
 }

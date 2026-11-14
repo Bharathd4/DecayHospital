@@ -1,0 +1,12 @@
+[MW: 2019] Fennec (Viper's GMod MW Base)
+Uploaded by VuckyZ: https://sketchfab.com/VuckyZ123
+Source: https://sketchfab.com/3d-models/mw-2019-fennec-vipers-gmod-mw-base-d34cd93090b0409382790b3c63818bba
+Listing license: CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Changes for DECAY: Unity materials, first-person placement, extracted animation clips,
+stationary idle pose, and gameplay integration with a code-driven 3x optic.
+
+The uploader describes this as extracted GMod content associated with Modern Warfare.
+The listing's license does not establish permission from the original rights holders.
+Retain this provenance and resolve original-asset rights before distribution.

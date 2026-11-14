@@ -14,8 +14,8 @@ public class PistolRaycast : MonoBehaviour
 
     [Header("Ammunition")]
     [SerializeField] private int magazineCapacity = 12;
-    [SerializeField] private int startingReserveAmmo = 24;
-    [SerializeField] private int maxReserveAmmo = 150;
+    [SerializeField] private int startingReserveAmmo = SurvivalBalance.PistolStartingReserve;
+    [SerializeField] private int maxReserveAmmo = SurvivalBalance.PistolReserveCap;
     [SerializeField] private float reloadDuration = 1.5f;
     [SerializeField] private TMP_Text ammoText;
 
@@ -58,7 +58,9 @@ public class PistolRaycast : MonoBehaviour
     private void Start()
     {
         magazineCapacity = Mathf.Max(1, magazineCapacity);
-        maxReserveAmmo = Mathf.Max(150, maxReserveAmmo);
+        maxReserveAmmo = SurvivalBalance.PistolReserveCap;
+        startingReserveAmmo = SurvivalBalance.PistolStartingReserve;
+        damage = SurvivalBalance.PistolDamage;
 
         currentAmmo = magazineCapacity;
 
@@ -78,7 +80,7 @@ public class PistolRaycast : MonoBehaviour
     {
         PrepareAmmoForNewWave();
 
-        if (Input.GetMouseButtonDown(0))
+        if (!Application.isMobilePlatform && Input.GetMouseButtonDown(0))
             Fire();
 
         if (Input.GetKeyDown(KeyCode.R))
@@ -100,48 +102,22 @@ public class PistolRaycast : MonoBehaviour
         if (waveCounts == null || wave > waveCounts.Length)
             return;
 
-        int zombieCount = waveCounts[wave - 1];
-
-        int normalZombieShots = Mathf.CeilToInt(100f / damage);
-        int bossShots = Mathf.CeilToInt(500f / damage);
-
-        int requiredShots;
-
-        if (wave == waveCounts.Length)
-        {
-            int normalZombies = Mathf.Max(0, zombieCount - 1);
-
-            requiredShots =
-                normalZombies * normalZombieShots + bossShots;
-        }
-        else
-        {
-            requiredShots = zombieCount * normalZombieShots;
-        }
-
-        int bufferedShots = Mathf.CeilToInt(requiredShots * 1.2f);
-
-        int currentTotalAmmo = currentAmmo + reserveAmmo;
-
-        int extraAmmo = Mathf.Max(
-            0, bufferedShots - currentTotalAmmo);
-
-        reserveAmmo = Mathf.Min(
-            maxReserveAmmo, reserveAmmo + extraAmmo);
+        int target = SurvivalBalance.PistolWaveTarget(wave, waveCounts[wave - 1], waveCounts.Length, WaveManager.Instance.WavePlayerCount);
+        int extraAmmo = Mathf.Max(0, target - currentAmmo - reserveAmmo);
+        reserveAmmo = Mathf.Min(maxReserveAmmo, reserveAmmo + extraAmmo);
 
         emergencyAmmoUsed = false;
         lastPreparedWave = wave;
 
         UpdateAmmoUI();
-
-        Debug.Log(
-            $"SOLO Wave {wave}: Ammo prepared. " +
-            $"Target={bufferedShots}, Current={currentAmmo + reserveAmmo}"
-        );
     }
 
     public void Fire()
     {
+        PlayerHealth ownerHealth = GetComponentInParent<PlayerHealth>();
+        var loadout = ownerHealth != null ? ownerHealth.GetComponent<PlayerLoadout>() : null;
+        if (loadout != null && (loadout.SecondarySelected || loadout.ShopOpen)) return;
+        if (!isActiveAndEnabled || (ownerHealth != null && !ownerHealth.CanAct)) return;
         if (isReloading)
             return;
 
@@ -150,9 +126,9 @@ public class PistolRaycast : MonoBehaviour
 
         if (currentAmmo <= 0)
         {
-            if (reserveAmmo <= 0 && !emergencyAmmoUsed)
+            if (reserveAmmo <= 0 && !emergencyAmmoUsed && (loadout == null || !loadout.Unlocked || loadout.Magazine + loadout.Reserve == 0))
             {
-                reserveAmmo = magazineCapacity;
+                reserveAmmo = SurvivalBalance.EmergencyRounds;
                 emergencyAmmoUsed = true;
 
                 Debug.LogWarning("Emergency magazine granted.");
@@ -192,13 +168,12 @@ public class PistolRaycast : MonoBehaviour
 
             if (zombie != null)
             {
-                zombie.TakeDamage(damage);
-                Debug.Log("Pistol hit zombie: " + hit.collider.name);
+                bool aliveBefore = !zombie.IsDead;
+                zombie.TakeDamage(damage * (loadout != null ? loadout.DamageMultiplier : 1f));
+                if (aliveBefore) PlayerHealthUI.Local?.ShowHit();
             }
             else if (logMisses)
-            {
-                Debug.Log("Pistol hit: " + hit.collider.name);
-            }
+            { Debug.Log("Pistol hit scenery."); }
         }
         else if (logMisses)
         {
@@ -208,6 +183,10 @@ public class PistolRaycast : MonoBehaviour
 
     public void ReloadWeapon()
     {
+        PlayerHealth ownerHealth = GetComponentInParent<PlayerHealth>();
+        var loadout = ownerHealth != null ? ownerHealth.GetComponent<PlayerLoadout>() : null;
+        if (loadout != null && (loadout.SecondarySelected || loadout.ShopOpen)) return;
+        if (!isActiveAndEnabled || (ownerHealth != null && !ownerHealth.CanAct)) return;
         if (isReloading)
             return;
 
@@ -246,9 +225,6 @@ public class PistolRaycast : MonoBehaviour
         isReloading = false;
 
         UpdateAmmoUI();
-
-        Debug.Log(
-            "Reload complete: " + currentAmmo + " / " + reserveAmmo);
     }
 
     public void AddAmmoReward(int amount)
@@ -265,9 +241,6 @@ public class PistolRaycast : MonoBehaviour
         int addedAmmo = reserveAmmo - previousAmmo;
 
         UpdateAmmoUI();
-
-        Debug.Log(
-            "Zombie kill ammunition reward: +" + addedAmmo);
     }
 
     public void AddAmmoForWave(int amount)
@@ -286,6 +259,7 @@ public class PistolRaycast : MonoBehaviour
     {
         if (ammoText != null)
         {
+            ammoText.gameObject.SetActive(false); // One shared ammunition display.
             ammoText.text = isReloading
                 ? "RELOADING..."
                 : currentAmmo + " / " + reserveAmmo;

@@ -10,6 +10,7 @@ public class MobileLookAreaTouch : MonoBehaviour,
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (activePointerId != -1) return;
         activePointerId = eventData.pointerId;
     }
 
@@ -18,7 +19,7 @@ public class MobileLookAreaTouch : MonoBehaviour,
         if (eventData.pointerId != activePointerId)
             return;
 
-        lookDelta += eventData.delta;
+        AddDelta(eventData.delta);
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -28,6 +29,8 @@ public class MobileLookAreaTouch : MonoBehaviour,
             activePointerId = -1;
         }
     }
+
+    public static void AddDelta(Vector2 delta) { lookDelta += delta * (720f / Mathf.Max(1, Screen.height)) * AndroidControls.LookMultiplier; }
 
     public static Vector2 ConsumeLookDelta()
     {

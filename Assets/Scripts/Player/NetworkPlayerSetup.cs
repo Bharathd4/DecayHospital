@@ -12,6 +12,13 @@ public class NetworkPlayerSetup : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         bool isLocalPlayer = IsOwner;
+        if (isLocalPlayer) PlayerArrival.Place(transform, (int)(OwnerClientId % 4));
+        else
+        {
+            var body = new GameObject("Teammate Body");
+            body.transform.SetParent(transform, false);
+            body.AddComponent<TeammateBody>().Build((int)(OwnerClientId % 4));
+        }
 
         // Enable the camera only for the owning player.
         if (playerCamera != null)
@@ -54,6 +61,9 @@ public class NetworkPlayerSetup : NetworkBehaviour
                 rend.enabled = true;
             }
         }
+
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (health != null) health.ApplyControls();
 
         // Lock the cursor for the local player.
         if (isLocalPlayer)

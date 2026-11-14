@@ -14,11 +14,12 @@ public class WaveManager : NetworkBehaviour
 
     [Header("Spawn Points")]
     public Transform[] spawnPoints;
+    public Transform[] indoorSpawnPoints;
 
     [Header("Wave Settings")]
-    public int[] zombiesPerWave = { 8, 12, 16, 20, 25 };
+    public int[] zombiesPerWave = { 8, 12, 18, 23, 28 };
     public float spawnInterval = 1.5f;
-    public float timeBetweenWaves = 5f;
+    public float timeBetweenWaves = 25f;
 
     [Header("Progress")]
     public int currentWave = 0;
@@ -38,27 +39,56 @@ public class WaveManager : NetworkBehaviour
     [SerializeField] private GameObject modeSelectionPanel;
     [SerializeField] private GameObject multiplayerPanel;
 
-    [SerializeField] private float autoReturnDelay = 30f;
+
+    private readonly NetworkVariable<double> supplyUntil = new NetworkVariable<double>(0);
+    private double soloSupplyUntil;
+    public float SupplySeconds => Mathf.Max(0f, (float)((IsSpawned ? supplyUntil.Value - NetworkManager.ServerTime.Time : soloSupplyUntil - Time.timeAsDouble)));
+    public bool SupplyAvailable => !RunEnded && RunActive && SupplySeconds > 0;
+    private IEnumerator SupplyBreak()
+    {
+        foreach (var loadout in FindObjectsByType<PlayerLoadout>())
+            if (IsSpawned ? loadout.IsSpawned : !loadout.IsSpawned) loadout.AwardCredits(currentWave == 1 ? SurvivalBalance.WeaponCost : SurvivalBalance.BreakCredits);
+        float duration = Mathf.Max(5f,timeBetweenWaves);
+        if (IsSpawned) supplyUntil.Value = NetworkManager.ServerTime.Time + duration;
+        else soloSupplyUntil = Time.timeAsDouble + duration;
+        yield return new WaitForSeconds(duration);
+        if (IsSpawned) supplyUntil.Value = 0; else soloSupplyUntil = 0;
+    }
+
+    private readonly NetworkVariable<int> wavePlayerCount = new NetworkVariable<int>(1);
+    public int WavePlayerCount => IsSpawned ? wavePlayerCount.Value : 1;
 
     private int zombiesToSpawn;
-    private bool spawning;
     private bool gameWon;
+    private bool soloDefeated;
+    private readonly NetworkVariable<bool> netDefeated = new NetworkVariable<bool>(false);
+    public bool RunWon => victoryShown;
+    public bool RunActive => soloStarted || (IsSpawned && netWave.Value > 0);
+    public bool ReturningToMenu => returningToMenu;
+    public bool RunDefeated => IsSpawned ? netDefeated.Value : soloDefeated;
+    public bool RunEnded => gameWon || victoryShown || RunDefeated || returningToMenu;
+
+    private void CheckForDefeat()
+    {
+        if (RunEnded || (!soloStarted && !coOpStarted)) return;
+        if (IsSpawned && !IsServer) return;
+        bool alive = false;
+        foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>())
+        {
+            if (coOpStarted && (!health.IsSpawned ||
+                !NetworkManager.Singleton.ConnectedClients.ContainsKey(health.OwnerClientId))) continue;
+            if (!coOpStarted && health.IsSpawned) continue;
+            if (!health.IsDead) { alive = true; break; }
+        }
+        if (alive) return;
+        if (IsSpawned) netDefeated.Value = true;
+        else soloDefeated = true;
+        StopAllCoroutines();
+    }
     private bool soloStarted;
     private bool coOpStarted;
     private bool victoryShown;
 
-    private Coroutine returnTimer;
-
-    // Wave announcement
-    private int lastAnnouncedWave = 0;
-    private float announcementEndTime = 0f;
-
-    // HUD styles
-    private GUIStyle hudStyle;
-    private GUIStyle headingStyle;
-    private GUIStyle waveStyle;
-    private GUIStyle healthStyle;
-    private bool stylesInitialized;
 
     // CO-OP network variables
     private NetworkVariable<int> netWave =
@@ -109,20 +139,16 @@ public class WaveManager : NetworkBehaviour
         );
     }
 
-    private void OnDestroy()
+    public override void OnDestroy()
     {
+        base.OnDestroy();
         if (Instance == this)
             Instance = null;
     }
 
     private void Update()
     {
-        if (currentWave > 0 &&
-            currentWave != lastAnnouncedWave)
-        {
-            lastAnnouncedWave = currentWave;
-            announcementEndTime = Time.time + 2.5f;
-        }
+        CheckForDefeat();
     }
 
     // ---------------- NETWORK INITIALIZATION ----------------
@@ -145,6 +171,7 @@ public class WaveManager : NetworkBehaviour
         netKills.OnValueChanged -= OnKillsChanged;
         netPoints.OnValueChanged -= OnPointsChanged;
         netCompletedWaves.OnValueChanged -= OnCompletedWavesChanged;
+        if (!returningToMenu && Application.isPlaying) ReturnToMainMenu();
     }
 
     // ---------------- SOLO MODE ----------------
@@ -187,7 +214,7 @@ public class WaveManager : NetworkBehaviour
         for (int i = 0; i < zombiesPerWave.Length; i++)
         {
             if (i > 0)
-                yield return new WaitForSeconds(timeBetweenWaves);
+                yield return SupplyBreak();
 
             currentWave = i + 1;
             zombiesToSpawn = zombiesPerWave[i];
@@ -196,17 +223,14 @@ public class WaveManager : NetworkBehaviour
                 "SOLO Wave " + currentWave + " started."
             );
 
-            spawning = true;
 
             while (zombiesToSpawn > 0)
             {
-                SpawnSoloZombie();
-                zombiesToSpawn--;
+                if (SpawnSoloZombie()) zombiesToSpawn--;
 
                 yield return new WaitForSeconds(spawnInterval);
             }
 
-            spawning = false;
 
             // Wait until every zombie in this wave is killed.
             while (zombiesAlive > 0)
@@ -217,7 +241,7 @@ public class WaveManager : NetworkBehaviour
 
             // Restore player health after completing the wave.
             PlayerHealth playerHealth =
-                FindFirstObjectByType<PlayerHealth>();
+                PlayerHealth.FindLocalPlayer();
 
             if (playerHealth != null)
                 playerHealth.RestoreFullHealth();
@@ -234,12 +258,12 @@ public class WaveManager : NetworkBehaviour
         );
     }
 
-    private void SpawnSoloZombie()
+    private bool SpawnSoloZombie()
     {
         Transform point = GetRandomSpawnPoint();
 
         if (point == null)
-            return;
+            return false;
 
         bool isBoss =
             currentWave == zombiesPerWave.Length &&
@@ -264,7 +288,7 @@ public class WaveManager : NetworkBehaviour
         if (isBoss)
         {
             if (health != null)
-                health.ConfigureStats(500f, 500);
+                health.ConfigureStats(SurvivalBalance.Health(3, WavePlayerCount), SurvivalBalance.Reward(3));
 
             if (ai != null)
                 ai.ConfigureBoss();
@@ -272,7 +296,9 @@ public class WaveManager : NetworkBehaviour
             Debug.Log("SOLO BOSS SPAWNED!");
         }
 
+        if (!isBoss) ConfigureVariant(zombie, false);
         zombiesAlive++;
+        return true;
     }
 
     public void RegisterZombieKilled(int reward = 100)
@@ -343,8 +369,9 @@ public class WaveManager : NetworkBehaviour
         for (int i = 0; i < zombiesPerWave.Length; i++)
         {
             if (i > 0)
-                yield return new WaitForSeconds(timeBetweenWaves);
+                yield return SupplyBreak();
 
+            wavePlayerCount.Value = Mathf.Clamp(NetworkManager.Singleton.ConnectedClients.Count, 1, SurvivalBalance.MaxPlayers);
             netWave.Value = i + 1;
             currentWave = i + 1;
 
@@ -354,28 +381,35 @@ public class WaveManager : NetworkBehaviour
                 "CO-OP Wave " + currentWave + " started."
             );
 
-            spawning = true;
 
             while (zombiesToSpawn > 0)
             {
-                SpawnCoOpZombie();
-                zombiesToSpawn--;
+                if (SpawnCoOpZombie()) zombiesToSpawn--;
 
                 yield return new WaitForSeconds(spawnInterval);
             }
 
-            spawning = false;
 
             // Wait until all players have eliminated this wave.
             while (netAlive.Value > 0)
                 yield return null;
 
+            CheckForDefeat();
+            if (RunDefeated) yield break;
+
             // Count completed CO-OP wave.
             netCompletedWaves.Value++;
             completedWaves = netCompletedWaves.Value;
 
-            // Restore health for all connected players.
-            RestorePlayersHealthClientRpc();
+            // The host heals survivors and revives fallen teammates between waves.
+            foreach (PlayerHealth health in FindObjectsByType<PlayerHealth>())
+            {
+                if (!health.IsSpawned) continue;
+                if (health.IsDead && i < zombiesPerWave.Length - 1)
+                    health.ReviveForNextWave();
+                else
+                    health.RestoreFullHealth();
+            }
         }
 
         gameWon = true;
@@ -404,30 +438,15 @@ public class WaveManager : NetworkBehaviour
         ShowVictoryScreen(waves, kills, score);
     }
 
-    [ClientRpc]
-    private void RestorePlayersHealthClientRpc()
-    {
-        PlayerHealth[] players =
-            FindObjectsByType<PlayerHealth>(
-                FindObjectsSortMode.None
-            );
-
-        foreach (PlayerHealth player in players)
-        {
-            if (player != null)
-                player.RestoreFullHealth();
-        }
-    }
-
-    private void SpawnCoOpZombie()
+    private bool SpawnCoOpZombie()
     {
         if (!IsServer)
-            return;
+            return false;
 
         Transform point = GetRandomSpawnPoint();
 
         if (point == null)
-            return;
+            return false;
 
         bool isBoss =
             currentWave == zombiesPerWave.Length &&
@@ -449,7 +468,7 @@ public class WaveManager : NetworkBehaviour
             );
 
             Destroy(zombie);
-            return;
+            return false;
         }
 
         networkObject.Spawn();
@@ -464,7 +483,7 @@ public class WaveManager : NetworkBehaviour
             ZombieAI ai = zombie.GetComponent<ZombieAI>();
 
             if (health != null)
-                health.ConfigureStats(500f, 500);
+                health.ConfigureStats(SurvivalBalance.Health(3, WavePlayerCount), SurvivalBalance.Reward(3));
 
             if (ai != null)
                 ai.ConfigureBoss();
@@ -472,7 +491,9 @@ public class WaveManager : NetworkBehaviour
             Debug.Log("CO-OP BOSS SPAWNED!");
         }
 
+        if (!isBoss) ConfigureVariant(zombie, true);
         netAlive.Value++;
+        return true;
     }
 
     public void RegisterCoOpZombieKilled(int reward)
@@ -502,7 +523,7 @@ public class WaveManager : NetworkBehaviour
         victoryShown = true;
 
         if (victoryPanel != null)
-            victoryPanel.SetActive(true);
+            victoryPanel.SetActive(false); // Results are drawn by the shared player HUD.
         else
             Debug.LogWarning(
                 "Victory Panel is not assigned in WaveManager."
@@ -526,105 +547,117 @@ public class WaveManager : NetworkBehaviour
                 "Final Score: " + score;
         }
 
-        // Stop local player movement.
-        FPSMovement movement =
-            FindFirstObjectByType<FPSMovement>();
-
-        if (movement != null)
-            movement.enabled = false;
-
-        // Stop local pistol firing.
-        PistolRaycast pistol =
-            FindFirstObjectByType<PistolRaycast>();
-
-        if (pistol != null)
-            pistol.enabled = false;
+        PlayerHealth localPlayer = PlayerHealth.FindLocalPlayer();
+        if (localPlayer != null) localPlayer.ApplyControls();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        if (returnTimer != null)
-            StopCoroutine(returnTimer);
-
-        returnTimer = StartCoroutine(AutoReturnToMainMenu());
-
-        Debug.Log("Victory screen displayed.");
+        Debug.Log("Survival complete. Results are ready.");
     }
 
-    private IEnumerator AutoReturnToMainMenu()
-    {
-        yield return new WaitForSecondsRealtime(autoReturnDelay);
-
-        ReturnToMainMenu();
-    }
+    private bool returningToMenu;
 
     public void ReturnToMainMenu()
     {
-        if (returnTimer != null)
+        if (returningToMenu) return;
+        returningToMenu = true;
+        PlayerHealth localPlayer = PlayerHealth.FindLocalPlayer();
+        if (localPlayer != null) localPlayer.ApplyControls();
+        StopAllCoroutines();
+        StartCoroutine(ReturnToMenuRoutine());
+    }
+
+    private IEnumerator ReturnToMenuRoutine()
+    {
+        if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
+        if (modeSelectionPanel != null) modeSelectionPanel.SetActive(false);
+        if (multiplayerPanel != null) multiplayerPanel.SetActive(false);
+        if (SessionManager.Instance != null)
         {
-            StopCoroutine(returnTimer);
-            returnTimer = null;
+            var leave = SessionManager.Instance.LeaveGame();
+            float deadline = Time.realtimeSinceStartup + 5f;
+            while (!leave.IsCompleted && Time.realtimeSinceStartup < deadline)
+                yield return null;
         }
-
-        // Shut down the network session when returning from CO-OP.
-        if (NetworkManager.Singleton != null &&
-            NetworkManager.Singleton.IsListening)
+        NetworkManager network = NetworkManager.Singleton;
+        if (network != null)
         {
-            NetworkManager.Singleton.Shutdown();
+            if (network.IsListening) network.Shutdown();
+            while (network.ShutdownInProgress) yield return null;
+            Destroy(network.gameObject);
+            yield return null;
         }
-
-        if (victoryPanel != null)
-            victoryPanel.SetActive(false);
-
-        if (modeSelectionPanel != null)
-            modeSelectionPanel.SetActive(false);
-
-        if (multiplayerPanel != null)
-            multiplayerPanel.SetActive(false);
-
-        if (mainMenuPanel != null)
-            mainMenuPanel.SetActive(true);
-
+        Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        UnityEngine.SceneManagement.SceneManager.LoadScene(
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
 
-        Debug.Log("Returned to Main Menu.");
+    private void ConfigureVariant(GameObject zombie, bool networked)
+    {
+        int kind = SurvivalBalance.Kind(currentWave, zombiesToSpawn, zombiesPerWave.Length);
+        float hp = SurvivalBalance.Health(kind, WavePlayerCount);
+        int reward = SurvivalBalance.Reward(kind);
+        if (networked)
+        {
+            var health = zombie.GetComponent<CoOpZombieHealth>();
+            if (kind == 0) health?.ConfigureStats(hp, reward);
+            else health?.ConfigureVariant(kind, hp, reward);
+        }
+        else
+        {
+            zombie.GetComponent<ZombieHealth>()?.ConfigureStats(hp, reward);
+            if (kind != 0) zombie.GetComponent<ZombieAI>()?.ConfigureVariant(kind);
+        }
     }
 
     // ---------------- SHARED HELPERS ----------------
 
     private Transform GetRandomSpawnPoint()
     {
-        if (spawnPoints == null || spawnPoints.Length == 0)
+        var indoor = new System.Collections.Generic.List<Transform>();
+        var outdoor = new System.Collections.Generic.List<Transform>();
+        var hiddenIndoor = new System.Collections.Generic.List<Transform>();
+        var hiddenOutdoor = new System.Collections.Generic.List<Transform>();
+        var players = FindObjectsByType<PlayerHealth>();
+        var path = new UnityEngine.AI.NavMeshPath();
+        foreach (var group in new[] { spawnPoints, indoorSpawnPoints })
         {
-            Debug.LogError(
-                "WaveManager: No spawn points assigned!"
-            );
-
-            return null;
+            if (group == null) continue;
+            bool inside = group == indoorSpawnPoints;
+            foreach (var point in group)
+            {
+                if (point == null) continue;
+                bool reachable = false, tooClose = false, visible = false;
+                foreach (var health in players)
+                {
+                    if (health.IsDead || !health.gameObject.activeInHierarchy || (IsSpawned && !health.IsSpawned)) continue;
+                    if (Vector3.Distance(point.position, health.transform.position) < 10f) { tooClose = true; break; }
+                    if (UnityEngine.AI.NavMesh.SamplePosition(health.transform.position, out var destination, 3f, UnityEngine.AI.NavMesh.AllAreas) &&
+                        UnityEngine.AI.NavMesh.CalculatePath(point.position, destination.position, UnityEngine.AI.NavMesh.AllAreas, path) &&
+                        path.status == UnityEngine.AI.NavMeshPathStatus.PathComplete) reachable = true;
+                    var camera = health.GetComponentInChildren<Camera>(true);
+                    if (camera != null)
+                    {
+                        Vector3 target = point.position + Vector3.up;
+                        Vector3 viewport = camera.WorldToViewportPoint(target);
+                        if (viewport.z > 0 && viewport.x > 0 && viewport.x < 1 && viewport.y > 0 && viewport.y < 1 &&
+                            !Physics.Linecast(camera.transform.position, target, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) visible = true;
+                    }
+                }
+                if (tooClose || !reachable) continue;
+                (inside ? indoor : outdoor).Add(point);
+                if (!visible) (inside ? hiddenIndoor : hiddenOutdoor).Add(point);
+            }
         }
-
-        System.Collections.Generic.List<Transform> validPoints =
-            new System.Collections.Generic.List<Transform>();
-
-        foreach (Transform point in spawnPoints)
-        {
-            if (point != null)
-                validPoints.Add(point);
-        }
-
-        if (validPoints.Count == 0)
-        {
-            Debug.LogError(
-                "WaveManager: All spawn points are empty!"
-            );
-
-            return null;
-        }
-
-        return validPoints[
-            Random.Range(0, validPoints.Count)
-        ];
+        // Prefer concealed positions. Keep a distant reachable fallback so looking
+        // across an open courtyard cannot prevent a wave from completing.
+        if (hiddenIndoor.Count + hiddenOutdoor.Count > 0) { indoor = hiddenIndoor; outdoor = hiddenOutdoor; }
+        var choices = indoor.Count > 0 && (outdoor.Count == 0 || Random.value < .5f) ? indoor : outdoor;
+        // No unsafe fallback: the spawn loop retries without consuming an enemy.
+        return choices.Count == 0 ? null : choices[Random.Range(0, choices.Count)];
     }
 
     // ---------------- NETWORK VALUE REFRESH ----------------
@@ -663,174 +696,4 @@ public class WaveManager : NetworkBehaviour
         completedWaves = newValue;
     }
 
-    // ---------------- HUD STYLES ----------------
-
-    private void InitializeHUDStyles()
-    {
-        if (stylesInitialized)
-            return;
-
-        hudStyle = new GUIStyle(GUI.skin.label);
-        hudStyle.fontSize = 20;
-        hudStyle.fontStyle = FontStyle.Bold;
-        hudStyle.normal.textColor = Color.white;
-
-        headingStyle = new GUIStyle(GUI.skin.label);
-        headingStyle.fontSize = 23;
-        headingStyle.fontStyle = FontStyle.Bold;
-        headingStyle.normal.textColor = Color.yellow;
-
-        waveStyle = new GUIStyle(GUI.skin.label);
-        waveStyle.fontSize = 48;
-        waveStyle.fontStyle = FontStyle.Bold;
-        waveStyle.alignment = TextAnchor.MiddleCenter;
-        waveStyle.normal.textColor = Color.yellow;
-
-        healthStyle = new GUIStyle(GUI.skin.label);
-        healthStyle.fontSize = 20;
-        healthStyle.fontStyle = FontStyle.Bold;
-
-        stylesInitialized = true;
-    }
-
-    // ---------------- IN-GAME HUD ----------------
-
-
-    private void OnGUI()
-    {
-        bool soloGameActive = soloStarted;
-        bool coOpGameActive = IsSpawned && netWave.Value > 0;
-
-        if (!soloGameActive && !coOpGameActive)
-            return;
-
-        if (victoryShown)
-            return;
-
-        InitializeHUDStyles();
-
-        int displayWave = coOpGameActive ? netWave.Value : currentWave;
-        int displayZombies = coOpGameActive ? netAlive.Value : zombiesAlive;
-        int displayKills = coOpGameActive ? netKills.Value : totalKills;
-        int displayPoints = coOpGameActive ? netPoints.Value : points;
-
-        GUI.Box(new Rect(10, 10, 310, 255), "");
-
-        GUI.Label(
-            new Rect(25, 18, 285, 32),
-            "DECAY - SURVIVAL STATUS",
-            headingStyle
-        );
-
-        GUI.Label(
-            new Rect(25, 55, 280, 28),
-            "WAVE: " + displayWave + "/" + zombiesPerWave.Length,
-            hudStyle
-        );
-
-        GUI.Label(
-            new Rect(25, 85, 280, 28),
-            "ZOMBIES LEFT: " + displayZombies,
-            hudStyle
-        );
-
-        GUI.Label(
-            new Rect(25, 115, 280, 28),
-            "KILLS: " + displayKills,
-            hudStyle
-        );
-
-        GUI.Label(
-            new Rect(25, 145, 280, 28),
-            "SCORE: " + displayPoints,
-            hudStyle
-        );
-
-        // Local player's health
-        PlayerHealth playerHealth =
-            FindFirstObjectByType<PlayerHealth>();
-
-        if (playerHealth != null)
-        {
-            float healthPercent =
-                playerHealth.maxHealth > 0
-                ? playerHealth.CurrentHealth / playerHealth.maxHealth
-                : 0f;
-
-            healthStyle.normal.textColor =
-                healthPercent <= 0.25f ? Color.red :
-                healthPercent <= 0.5f ? Color.yellow :
-                Color.green;
-
-            GUI.Label(
-                new Rect(25, 175, 280, 28),
-                "HEALTH: " +
-                Mathf.CeilToInt(playerHealth.CurrentHealth) +
-                "/" +
-                Mathf.CeilToInt(playerHealth.maxHealth),
-                healthStyle
-            );
-        }
-
-        // Correct weapon ammunition for each game mode
-        if (coOpGameActive)
-        {
-            CoOpPistolRaycast pistol =
-                CoOpPistolRaycast.LocalInstance;
-
-            if (pistol != null)
-            {
-                string ammoStatus = pistol.IsReloading
-                    ? "RELOADING..."
-                    : "AMMO: " + pistol.CurrentAmmo +
-                      " / " + pistol.ReserveAmmo;
-
-                GUI.Label(
-                    new Rect(25, 205, 280, 28),
-                    ammoStatus,
-                    hudStyle
-                );
-            }
-            else
-            {
-                GUI.Label(
-                    new Rect(25, 205, 280, 28),
-                    "AMMO: CONNECTING...",
-                    hudStyle
-                );
-            }
-        }
-        else
-        {
-            PistolRaycast pistol =
-                FindFirstObjectByType<PistolRaycast>();
-
-            if (pistol != null)
-            {
-                GUI.Label(
-                    new Rect(25, 205, 280, 28),
-                    "AMMO: " + pistol.CurrentAmmo +
-                    " / " + pistol.ReserveAmmo,
-                    hudStyle
-                );
-            }
-        }
-
-        // Wave announcement
-        if (Time.time < announcementEndTime)
-        {
-            GUI.Label(
-                new Rect(
-                    0,
-                    Screen.height * 0.30f,
-                    Screen.width,
-                    80
-                ),
-                "WAVE " + displayWave,
-                waveStyle
-            );
-        }
-    }
-
 }
-

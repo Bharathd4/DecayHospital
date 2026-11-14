@@ -14,8 +14,8 @@ public class CoOpPistolRaycast : NetworkBehaviour
 
     [Header("Ammunition")]
     [SerializeField] private int magazineCapacity = 12;
-    [SerializeField] private int startingReserveAmmo = 24;
-    [SerializeField] private int maxReserveAmmo = 150;
+    [SerializeField] private int startingReserveAmmo = SurvivalBalance.PistolStartingReserve;
+    [SerializeField] private int maxReserveAmmo = SurvivalBalance.PistolReserveCap;
     [SerializeField] private float reloadDuration = 1.5f;
 
     [Header("References")]
@@ -53,7 +53,9 @@ public class CoOpPistolRaycast : NetworkBehaviour
             playerCamera = GetComponentInChildren<Camera>(true);
 
         magazineCapacity = Mathf.Max(1, magazineCapacity);
-        maxReserveAmmo = Mathf.Max(150, maxReserveAmmo);
+        maxReserveAmmo = SurvivalBalance.PistolReserveCap;
+        startingReserveAmmo = SurvivalBalance.PistolStartingReserve;
+        damage = SurvivalBalance.PistolDamage;
 
         currentAmmo = magazineCapacity;
 
@@ -61,9 +63,6 @@ public class CoOpPistolRaycast : NetworkBehaviour
             startingReserveAmmo, 0, maxReserveAmmo);
 
         initialized = true;
-
-        Debug.Log(
-            $"CO-OP Pistol Ready: {currentAmmo}/{reserveAmmo}");
     }
 
     public override void OnNetworkDespawn()
@@ -79,7 +78,7 @@ public class CoOpPistolRaycast : NetworkBehaviour
 
         PrepareAmmoForNewWave();
 
-        if (Input.GetMouseButtonDown(0))
+        if (!Application.isMobilePlatform && Input.GetMouseButtonDown(0))
             Fire();
 
         if (Input.GetKeyDown(KeyCode.R))
@@ -101,46 +100,20 @@ public class CoOpPistolRaycast : NetworkBehaviour
         if (waveCounts == null || wave > waveCounts.Length)
             return;
 
-        int zombieCount = waveCounts[wave - 1];
-
-        int normalZombieShots = Mathf.CeilToInt(100f / damage);
-        int bossShots = Mathf.CeilToInt(500f / damage);
-
-        int requiredShots;
-
-        if (wave == waveCounts.Length)
-        {
-            int normalZombies = Mathf.Max(0, zombieCount - 1);
-
-            requiredShots =
-                normalZombies * normalZombieShots + bossShots;
-        }
-        else
-        {
-            requiredShots = zombieCount * normalZombieShots;
-        }
-
-        int bufferedShots = Mathf.CeilToInt(requiredShots * 1.2f);
-
-        int currentTotalAmmo = currentAmmo + reserveAmmo;
-
-        int extraAmmo = Mathf.Max(
-            0, bufferedShots - currentTotalAmmo);
-
-        reserveAmmo = Mathf.Min(
-            maxReserveAmmo, reserveAmmo + extraAmmo);
+        int target = SurvivalBalance.PistolWaveTarget(wave, waveCounts[wave - 1], waveCounts.Length, WaveManager.Instance.WavePlayerCount);
+        int extraAmmo = Mathf.Max(0, target - currentAmmo - reserveAmmo);
+        reserveAmmo = Mathf.Min(maxReserveAmmo, reserveAmmo + extraAmmo);
 
         emergencyAmmoUsed = false;
         lastPreparedWave = wave;
-
-        Debug.Log(
-            $"CO-OP Wave {wave}: Ammo prepared. " +
-            $"Target={bufferedShots}, Current={currentAmmo + reserveAmmo}"
-        );
     }
 
     public void Fire()
     {
+        PlayerHealth ownerHealth = GetComponentInParent<PlayerHealth>();
+        var loadout = ownerHealth != null ? ownerHealth.GetComponent<PlayerLoadout>() : null;
+        if (loadout != null && (loadout.SecondarySelected || loadout.ShopOpen)) return;
+        if (!isActiveAndEnabled || (ownerHealth != null && !ownerHealth.CanAct)) return;
         if (!IsOwner || !initialized || isReloading)
             return;
 
@@ -149,9 +122,9 @@ public class CoOpPistolRaycast : NetworkBehaviour
 
         if (currentAmmo <= 0)
         {
-            if (reserveAmmo <= 0 && !emergencyAmmoUsed)
+            if (reserveAmmo <= 0 && !emergencyAmmoUsed && (loadout == null || !loadout.Unlocked || loadout.Magazine + loadout.Reserve == 0))
             {
-                reserveAmmo = magazineCapacity;
+                reserveAmmo = SurvivalBalance.EmergencyRounds;
                 emergencyAmmoUsed = true;
 
                 Debug.LogWarning("CO-OP emergency magazine granted.");
@@ -208,13 +181,14 @@ public class CoOpPistolRaycast : NetworkBehaviour
                 }
             }
         }
-
-        Debug.Log(
-            $"CO-OP Ammo: {currentAmmo}/{reserveAmmo}");
     }
 
     public void ReloadWeapon()
     {
+        PlayerHealth ownerHealth = GetComponentInParent<PlayerHealth>();
+        var loadout = ownerHealth != null ? ownerHealth.GetComponent<PlayerLoadout>() : null;
+        if (loadout != null && (loadout.SecondarySelected || loadout.ShopOpen)) return;
+        if (!isActiveAndEnabled || (ownerHealth != null && !ownerHealth.CanAct)) return;
         if (!IsOwner || !initialized || isReloading)
             return;
 
@@ -246,9 +220,6 @@ public class CoOpPistolRaycast : NetworkBehaviour
         reserveAmmo -= amountToLoad;
 
         isReloading = false;
-
-        Debug.Log(
-            $"CO-OP Reload Complete: {currentAmmo}/{reserveAmmo}");
     }
 
     public void AddAmmoReward(int amount)
@@ -259,10 +230,6 @@ public class CoOpPistolRaycast : NetworkBehaviour
         reserveAmmo = Mathf.Min(
             reserveAmmo + amount,
             maxReserveAmmo);
-
-        Debug.Log(
-            $"CO-OP Ammo Reward: +{amount}. " +
-            $"Current: {currentAmmo}/{reserveAmmo}");
     }
 
     [ServerRpc]
@@ -271,6 +238,8 @@ public class CoOpPistolRaycast : NetworkBehaviour
         float damageAmount,
         ServerRpcParams rpcParams = default)
     {
+        PlayerHealth shooter = GetComponentInParent<PlayerHealth>();
+        if (shooter == null || !shooter.CanAct || rpcParams.Receive.SenderClientId != OwnerClientId) return;
         if (!NetworkManager.SpawnManager.SpawnedObjects.TryGetValue(
             zombieNetworkObjectId,
             out NetworkObject zombie))
@@ -279,13 +248,16 @@ public class CoOpPistolRaycast : NetworkBehaviour
         CoOpZombieHealth health =
             zombie.GetComponent<CoOpZombieHealth>();
 
+        var loadout = shooter.GetComponent<PlayerLoadout>();
+        if (loadout != null && loadout.SecondarySelected) return;
+        if (WaveManager.Instance != null && WaveManager.Instance.SupplyAvailable) return;
         if (health != null)
         {
             ulong attackerClientId =
                 rpcParams.Receive.SenderClientId;
 
             health.TakeDamage(
-                damageAmount,
+                damage * (loadout != null ? loadout.DamageMultiplier : 1f),
                 attackerClientId);
         }
     }

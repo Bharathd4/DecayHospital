@@ -35,13 +35,22 @@ public class SessionManager : MonoBehaviour
             await AuthenticationService.Instance.SignInAnonymouslyAsync();
     }
 
+    public async Task LeaveGame()
+    {
+        ISession session = CurrentSession;
+        CurrentSession = null;
+        if (session == null) return;
+        try { await session.LeaveAsync(); }
+        catch (Exception e) { Debug.LogWarning("Could not leave online session cleanly: " + e.Message); }
+    }
+
     public async Task<string> CreateGame()
     {
         try
         {
             await InitializeServices();
 
-            var options = new SessionOptions { MaxPlayers = 8 };
+            var options = new SessionOptions { MaxPlayers = SurvivalBalance.MaxPlayers };
 
             CurrentSession =
                 await MultiplayerService.Instance.CreateSessionAsync(options);

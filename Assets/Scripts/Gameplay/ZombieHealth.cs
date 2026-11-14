@@ -8,8 +8,8 @@ public class ZombieHealth : MonoBehaviour
     [SerializeField] private int killReward = 100;
 
     [Header("Kill Rewards")]
-    [SerializeField] private float healthReward = 15f;
-    [SerializeField] private int ammoReward = 3;
+    [SerializeField] private float healthReward = SurvivalBalance.KillHealing;
+    [SerializeField] private int ammoReward = SurvivalBalance.KillAmmo;
 
     private float currentHealth;
     private bool isDead;
@@ -29,6 +29,8 @@ public class ZombieHealth : MonoBehaviour
     {
         maxHealth = Mathf.Max(1f, health);
         killReward = Mathf.Max(0, reward);
+        healthReward = SurvivalBalance.KillHealing;
+        ammoReward = SurvivalBalance.KillAmmo;
         currentHealth = maxHealth;
     }
 
@@ -39,9 +41,6 @@ public class ZombieHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(
             0f, currentHealth - damage);
-
-        Debug.Log(
-            $"{gameObject.name}: {currentHealth}/{maxHealth} HP");
 
         if (currentHealth <= 0f)
             Die();
@@ -59,22 +58,25 @@ public class ZombieHealth : MonoBehaviour
             WaveManager.Instance.RegisterZombieKilled(killReward);
         }
 
+        int ammoBefore = PistolRaycast.Instance != null ? PistolRaycast.Instance.ReserveAmmo : 0;
         if (PistolRaycast.Instance != null)
         {
             PistolRaycast.Instance.AddAmmoReward(ammoReward);
         }
 
         PlayerHealth playerHealth =
-            FindFirstObjectByType<PlayerHealth>();
+            PlayerHealth.FindLocalPlayer();
 
+        if (playerHealth != null) playerHealth.GetComponent<PlayerLoadout>()?.AwardCredits(killReward);
+        float healthBefore = playerHealth != null ? playerHealth.CurrentHealth : 0;
         if (playerHealth != null)
         {
             playerHealth.Heal(healthReward);
         }
 
-        Debug.Log(
-            $"{gameObject.name} eliminated! " +
-            $"+{healthReward} HP, +{ammoReward} bullets.");
+        PlayerHealthUI.Local?.ShowReward(killReward,
+            playerHealth != null ? playerHealth.CurrentHealth - healthBefore : 0,
+            PistolRaycast.Instance != null ? PistolRaycast.Instance.ReserveAmmo - ammoBefore : 0);
 
         Destroy(gameObject);
     }

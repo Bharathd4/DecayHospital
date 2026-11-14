@@ -28,16 +28,23 @@ public class ZombieAI : MonoBehaviour
     private NetworkObject networkObject;
 
     private float nextAttackTime;
+    private float nextPathUpdate;
     private float nextTargetRefresh;
     private float nextStuckCheck;
     private float stuckTimer;
 
     private Vector3 lastPosition;
+    private int configuredVariant;
+    private Vector3 originalVisualScale;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         networkObject = GetComponent<NetworkObject>();
+        var visualAnimator = GetComponentInChildren<Animator>();
+        movementSpeed = 1.4f; // Normal walkers; special variants override this after spawning.
+        if (visualAnimator != null) visualAnimator.speed = .8f;
+        originalVisualScale = visualAnimator != null ? visualAnimator.transform.localScale : Vector3.one;
     }
 
     private void Start()
@@ -81,9 +88,7 @@ public class ZombieAI : MonoBehaviour
                 return;
 
             PlayerHealth[] players =
-                FindObjectsByType<PlayerHealth>(
-                    FindObjectsSortMode.None
-                );
+                FindObjectsByType<PlayerHealth>();
 
             Transform closestPlayer = null;
             float closestDistance = float.MaxValue;
@@ -91,7 +96,7 @@ public class ZombieAI : MonoBehaviour
             foreach (PlayerHealth health in players)
             {
                 if (health == null ||
-                    !health.gameObject.activeInHierarchy)
+                    !health.gameObject.activeInHierarchy || health.IsDead)
                     continue;
 
                 NetworkObject playerNetworkObject =
@@ -129,6 +134,30 @@ public class ZombieAI : MonoBehaviour
             Time.time + targetRefreshInterval;
     }
 
+    public void ConfigureVariant(int kind)
+    {
+        if (configuredVariant == kind) return;
+        configuredVariant = kind;
+        movementSpeed = kind == 1 ? 3.6f : 1.3f;
+        attackDamage = kind == 1 ? 8f : 20f;
+        attackCooldown = kind == 1 ? 1f : 1.8f;
+        gameObject.name = kind == 1 ? "Runner" : "Brute";
+        // Preserve the imported scale and make the silhouettes distinct.
+        var animator = GetComponentInChildren<Animator>();
+        if (animator != null)
+        {
+            animator.transform.localScale = originalVisualScale * (kind == 1 ? .9f : 1.2f);
+            animator.speed = kind == 1 ? 1.5f : .75f;
+        }
+        var block = new MaterialPropertyBlock();
+        Color tint = kind == 1 ? new Color(.9f,.58f,.3f) : new Color(.48f,.65f,.55f);
+        foreach (var renderer in GetComponentsInChildren<Renderer>())
+        {
+            renderer.GetPropertyBlock(block); block.SetColor("_BaseColor",tint); block.SetColor("_Color",tint); renderer.SetPropertyBlock(block);
+        }
+        ApplyMovementSettings();
+    }
+
     public void ConfigureBoss()
     {
         movementSpeed = 1.4f;
@@ -157,6 +186,22 @@ public class ZombieAI : MonoBehaviour
             !agent.isOnNavMesh)
             return;
 
+        if (WaveManager.Instance != null && WaveManager.Instance.RunEnded)
+        {
+            agent.isStopped = true;
+            return;
+        }
+
+        if (player != null)
+        {
+            PlayerHealth targetHealth = player.GetComponent<PlayerHealth>();
+            if (targetHealth != null && targetHealth.IsDead)
+            {
+                player = null;
+                RefreshTarget();
+            }
+        }
+
         // Periodically find the nearest player.
         if (Time.time >= nextTargetRefresh)
             RefreshTarget();
@@ -176,7 +221,7 @@ public class ZombieAI : MonoBehaviour
         if (distance > detectionRange)
         {
             agent.isStopped = true;
-            agent.ResetPath();
+            if (agent.hasPath) agent.ResetPath();
             return;
         }
 
@@ -193,13 +238,14 @@ public class ZombieAI : MonoBehaviour
 
             // Update destination without unnecessarily
             // recalculating the path every frame.
-            if (!agent.pathPending &&
+            if (Time.time >= nextPathUpdate && !agent.pathPending &&
                 (!agent.hasPath ||
                  Vector3.Distance(
                      agent.destination,
                      player.position
                  ) > 0.5f))
             {
+                nextPathUpdate = Time.time + .25f;
                 agent.SetDestination(player.position);
             }
 
@@ -232,7 +278,8 @@ public class ZombieAI : MonoBehaviour
             if (stuckTimer >= stuckRecoveryTime)
             {
                 // Recalculate the path toward the current target.
-                agent.ResetPath();
+                if (agent.hasPath) agent.ResetPath();
+                nextPathUpdate = Time.time + .25f;
                 agent.SetDestination(player.position);
 
                 stuckTimer = 0f;
@@ -272,7 +319,7 @@ public class ZombieAI : MonoBehaviour
         PlayerHealth health =
             player.GetComponent<PlayerHealth>();
 
-        if (health != null)
+        if (health != null && !health.IsDead)
             health.TakeDamage(attackDamage);
     }
 }

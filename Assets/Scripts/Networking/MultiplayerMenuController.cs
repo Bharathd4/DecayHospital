@@ -28,7 +28,7 @@ public class MultiplayerMenuController : MonoBehaviour
             Application.isMobilePlatform ||
             (Application.isEditor && showMobileControlsInEditor);
 
-        mobileControls.SetActive(show && platformAllowed);
+        mobileControls.SetActive(false); // AndroidControls owns the touch layout.
     }
 
     public async void CreateRoom()

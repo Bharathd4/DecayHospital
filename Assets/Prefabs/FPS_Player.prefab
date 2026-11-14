@@ -2567,8 +2567,8 @@ MonoBehaviour:
   range: 100
   shotsPerSecond: 4
   magazineCapacity: 12
-  startingReserveAmmo: 24
-  maxReserveAmmo: 60
+  startingReserveAmmo: 36
+  maxReserveAmmo: 120
   reloadDuration: 1.5
   ammoText: {fileID: 0}
   weaponAnimator: {fileID: 6996786144894385653}
@@ -2666,6 +2666,7 @@ GameObject:
   - component: {fileID: 6342656695276962097}
   - component: {fileID: 6503764436119073603}
   - component: {fileID: 3719411555202836049}
+  - component: {fileID: 177835116839446593}
   m_Layer: 0
   m_Name: FPS_Player
   m_TagString: Untagged
@@ -2734,6 +2735,8 @@ MonoBehaviour:
   touchSensitivity: 0.12
   lookLimit: 80
   weaponAnimator: {fileID: 6996786144894385653}
+  weaponCameraClearance: 0.6
+  weaponViewScale: 0.85
 --- !u!114 &8135892087140611703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2746,6 +2749,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bac73ac4df9659246a5a614075e59c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  ShowTopMostFoldoutHeaderGroup: 1
   maxHealth: 100
 --- !u!114 &7208296817470969304
 MonoBehaviour:
@@ -2867,12 +2871,25 @@ MonoBehaviour:
   range: 100
   shotsPerSecond: 4
   magazineCapacity: 12
-  startingReserveAmmo: 24
-  maxReserveAmmo: 60
+  startingReserveAmmo: 36
+  maxReserveAmmo: 120
   reloadDuration: 1.5
   playerCamera: {fileID: 0}
   weaponAnimator: {fileID: 6996786144894385653}
   muzzleFlash: {fileID: 2968899187697173547}
+--- !u!114 &177835116839446593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5421436894364582885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aae1f59c29cfa5e428345ce5f5ee8cb0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerLoadout
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!1 &8063078536905291254
 GameObject:
   m_ObjectHideFlags: 0
