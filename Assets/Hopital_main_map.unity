@@ -44125,6 +44125,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
       propertyPath: InitialModule.startColor.maxColor.a
       value: 1
       objectReference: {fileID: 0}
@@ -66939,6 +66947,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
       propertyPath: InitialModule.startColor.maxColor.a
       value: 0.5176471
       objectReference: {fileID: 0}
@@ -67972,6 +67988,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
       propertyPath: ShapeModule.m_Scale.x
       value: 7.3864584
       objectReference: {fileID: 0}
@@ -67982,6 +68002,10 @@ PrefabInstance:
     - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
       propertyPath: ShapeModule.m_Scale.z
       value: 8.287327
+      objectReference: {fileID: 0}
+    - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
       propertyPath: InitialModule.startColor.maxColor.a
@@ -83335,8 +83359,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 198084907897302470, guid: b17ceec8c97c1314f993ade9dd15acdf, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 198084907897302470, guid: b17ceec8c97c1314f993ade9dd15acdf, type: 3}
       propertyPath: ShapeModule.enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 198084907897302470, guid: b17ceec8c97c1314f993ade9dd15acdf, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 198084907897302470, guid: b17ceec8c97c1314f993ade9dd15acdf, type: 3}
       propertyPath: ShapeModule.radius.value
@@ -88202,6 +88234,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
       propertyPath: ShapeModule.m_Scale.x
       value: 7.3864584
       objectReference: {fileID: 0}
@@ -88212,6 +88248,10 @@ PrefabInstance:
     - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
       propertyPath: ShapeModule.m_Scale.z
       value: 8.287327
+      objectReference: {fileID: 0}
+    - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19893346, guid: f2942792173dfdd41aec1c5e9a317b85, type: 3}
       propertyPath: InitialModule.startColor.maxColor.a
@@ -113715,8 +113755,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 812550111}
     m_Modifications:
     - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
       propertyPath: ShapeModule.angle
       value: 11.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
       propertyPath: ShapeModule.radius.value
@@ -176662,8 +176710,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 812550111}
     m_Modifications:
     - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
       propertyPath: ShapeModule.angle
       value: 11.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
       propertyPath: ShapeModule.radius.value
@@ -211520,6 +211576,10 @@ PrefabInstance:
       value: Board_Windows_01 (3)
       objectReference: {fileID: 0}
     - target: {fileID: 7881633843340315418, guid: feee8fae5efb26b499586d9cd0679112, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7881633843340315418, guid: feee8fae5efb26b499586d9cd0679112, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 0
       objectReference: {fileID: 0}
@@ -221125,8 +221185,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 812550111}
     m_Modifications:
     - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
       propertyPath: ShapeModule.angle
       value: 11.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
       propertyPath: ShapeModule.radius.value
@@ -267713,8 +267781,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 812550111}
     m_Modifications:
     - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
       propertyPath: ShapeModule.angle
       value: 11.79
+      objectReference: {fileID: 0}
+    - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3502551866948068203, guid: 948aa0e38e92278408a7ba892532d143, type: 3}
       propertyPath: ShapeModule.radius.value
@@ -300672,6 +300748,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   smooth: 2
   DoorOpenAngle: 90
+  startsOpen: 1
 --- !u!1001 &2084735509
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -315037,6 +315114,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.y
       value: 0.7071068
       objectReference: {fileID: 0}
+    - target: {fileID: 8048173567530897838, guid: 81c02f43ddbd74f40815dfe3fc208c0d, type: 3}
+      propertyPath: startsOpen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8213547622226761728, guid: 81c02f43ddbd74f40815dfe3fc208c0d, type: 3}
       propertyPath: m_RootOrder
       value: 736
@@ -315080,6 +315161,18 @@ PrefabInstance:
     - target: {fileID: 8213547622226761728, guid: 81c02f43ddbd74f40815dfe3fc208c0d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536251447575706641, guid: 81c02f43ddbd74f40815dfe3fc208c0d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536251447575706642, guid: 81c02f43ddbd74f40815dfe3fc208c0d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536251447575707631, guid: 81c02f43ddbd74f40815dfe3fc208c0d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8842732823864722106, guid: 81c02f43ddbd74f40815dfe3fc208c0d, type: 3}
       propertyPath: m_Name

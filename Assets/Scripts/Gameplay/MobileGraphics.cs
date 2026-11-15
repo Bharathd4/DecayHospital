@@ -36,7 +36,7 @@ public sealed class MobileGraphics : MonoBehaviour
         QualitySettings.vSyncCount = 0;
         if (Application.platform == RuntimePlatform.Android && Screen.height > 540)
             Screen.SetResolution(Mathf.RoundToInt(Screen.width * (540f / Screen.height)), 540, true);
-        if (MobilePreset) QualitySettings.lodBias = .45f;
+        if (MobilePreset) QualitySettings.lodBias = .75f;
         SceneManager.sceneLoaded += Loaded;
     }
     void OnDestroy() { SceneManager.sceneLoaded -= Loaded; }

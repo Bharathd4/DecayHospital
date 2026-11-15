@@ -28,6 +28,11 @@ public class CoOpZombieHealth : NetworkBehaviour
     private NetworkVariable<float> networkMaxHealth = new NetworkVariable<float>(100f);
     public float MaxHealth => IsSpawned ? networkMaxHealth.Value : maxHealth;
     public int KillReward => killReward;
+    private readonly NetworkVariable<bool> useMelty = new NetworkVariable<bool>();
+    public bool UseMelty => useMelty.Value;
+    public int VisualVariant => variant.Value;
+    readonly NetworkVariable<int> appearance = new NetworkVariable<int>(0);
+    public int Appearance => appearance.Value;
 
     private readonly NetworkVariable<int> variant = new NetworkVariable<int>(0);
     public void ConfigureVariant(int kind, float hp, int reward)
@@ -36,13 +41,15 @@ public class CoOpZombieHealth : NetworkBehaviour
         ConfigureStats(hp,reward); variant.Value = kind;
     }
     void VariantChanged(int before, int after) { if (after != 0) GetComponent<ZombieAI>()?.ConfigureVariant(after); }
-    public override void OnNetworkDespawn() { variant.OnValueChanged -= VariantChanged; }
+    public override void OnNetworkDespawn() { variant.OnValueChanged -= VariantChanged; if (isDead.Value) GetComponent<ZombieAppearance>()?.ShowDeath(); }
     public override void OnNetworkSpawn()
     {
         variant.OnValueChanged += VariantChanged;
         VariantChanged(0,variant.Value);
         if (IsServer)
         {
+            useMelty.Value = true;
+            appearance.Value = Random.Range(0,3);
             networkMaxHealth.Value = maxHealth;
             currentHealth.Value = maxHealth;
             isDead.Value = false;
@@ -120,8 +127,12 @@ public class CoOpZombieHealth : NetworkBehaviour
             killReward,
             target);
 
+        ShowDeathClientRpc();
         NetworkObject.Despawn(true);
     }
+
+    [ClientRpc]
+    private void ShowDeathClientRpc() => GetComponent<ZombieAppearance>()?.ShowDeath();
 
     [ClientRpc]
     private void ConfirmHitClientRpc(ClientRpcParams target = default)

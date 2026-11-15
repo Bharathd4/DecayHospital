@@ -3,14 +3,16 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class MobileLookAreaTouch : MonoBehaviour,
-    IPointerDownHandler, IDragHandler, IPointerUpHandler
+    IPointerDownHandler, IDragHandler, IPointerUpHandler, IInitializePotentialDragHandler
 {
     private static Vector2 lookDelta;
-    private int activePointerId = -1;
+    private int activePointerId = int.MinValue;
+
+    public void OnInitializePotentialDrag(PointerEventData eventData) { eventData.useDragThreshold = false; }
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (activePointerId != -1) return;
+        if (activePointerId != int.MinValue) return;
         activePointerId = eventData.pointerId;
     }
 
@@ -26,7 +28,7 @@ public class MobileLookAreaTouch : MonoBehaviour,
     {
         if (eventData.pointerId == activePointerId)
         {
-            activePointerId = -1;
+            activePointerId = int.MinValue;
         }
     }
 
@@ -41,7 +43,7 @@ public class MobileLookAreaTouch : MonoBehaviour,
 
     private void OnDisable()
     {
-        activePointerId = -1;
+        activePointerId = int.MinValue;
         lookDelta = Vector2.zero;
     }
 }

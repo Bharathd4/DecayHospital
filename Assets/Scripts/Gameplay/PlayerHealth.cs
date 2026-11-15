@@ -82,7 +82,7 @@ public class PlayerHealth : NetworkBehaviour
             }
             else if (wasDead)
             {
-                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.lockState = Application.isMobilePlatform ? CursorLockMode.None : CursorLockMode.Locked;
                 Cursor.visible = false;
             }
         }

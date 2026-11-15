@@ -20,14 +20,20 @@ public sealed class AndroidControls : MonoBehaviour
         combat=Rect("Combat",safe,Vector2.zero,Vector2.one,Vector2.zero,Vector2.zero);
         var look=Rect("Look",combat,new Vector2(.5f,0),Vector2.one,Vector2.zero,Vector2.zero);
         look.gameObject.AddComponent<Image>().color=Color.clear;look.gameObject.AddComponent<MobileLookAreaTouch>();
-        Arrow("\u2191",new Vector2(145,240),MobileDirection.Up);Arrow("\u2193",new Vector2(145,60),MobileDirection.Down);
-        Arrow("\u2190",new Vector2(55,150),MobileDirection.Left);Arrow("\u2192",new Vector2(235,150),MobileDirection.Right);
+        var move=Rect("Move anywhere on left",combat,Vector2.zero,new Vector2(.5f,1),Vector2.zero,Vector2.zero);
+        move.gameObject.AddComponent<Image>().color=Color.clear;
+        var joystick=move.gameObject.AddComponent<FloatingJoystick>();
+        joystick.ring=Rect("Joystick",move,new Vector2(.5f,.5f),new Vector2(.5f,.5f),Vector2.zero,new Vector2(140,140));
+        Icon(joystick.ring,"RING");
+        joystick.knob=Rect("Thumb",joystick.ring,new Vector2(.5f,.5f),new Vector2(.5f,.5f),Vector2.zero,new Vector2(50,50));
+        Icon(joystick.knob,"KNOB");joystick.ring.gameObject.SetActive(false);
         Box("FIRE",combat,Vector2.right,new Vector2(-95,155),new Vector2(140,120)).gameObject.AddComponent<MobileFireButton>();
-        Add("JUMP",new Vector2(-95,290),()=>MobileInput.PressJump());Add("RELOAD",new Vector2(-245,145),Reload);
-        swap=Add("SWITCH",new Vector2(-395,300),()=>loadout?.Select(!loadout.SecondarySelected));
-        scope=Add("SCOPE",new Vector2(-245,230),()=>loadout?.ToggleTouchScope());inspect=Add("INSPECT",new Vector2(-395,230),()=>loadout?.InspectWeapon());
+        Add("JUMP",new Vector2(-95,335),()=>MobileInput.PressJump());Add("RELOAD",new Vector2(-280,140),Reload);
+        swap=Add("SWITCH",new Vector2(-450,340),()=>loadout?.CycleWeapon());
+        scope=Add("SCOPE",new Vector2(-260,345),()=>loadout?.ToggleTouchScope());inspect=Add("INSPECT",new Vector2(-450,215),()=>loadout?.InspectWeapon());
         var settings=Box("LOOK SPEED",combat,Vector2.one,new Vector2(-100,-130),new Vector2(150,55)).gameObject.AddComponent<Button>();
         options=Box("",combat,new Vector2(.5f,.5f),Vector2.zero,new Vector2(360,190)).gameObject;
+        options.GetComponent<Image>().color=new Color(.04f,.08f,.10f,.9f);
         sensitivity=Label(options.transform,"",new Vector2(0,45),new Vector2(340,50));Adjust(0);
         Option("-",-110,()=>Adjust(-.1f));Option("+",110,()=>Adjust(.1f));Option("DONE",0,()=>options.SetActive(false));
         options.SetActive(false);settings.onClick.AddListener(()=>options.SetActive(!options.activeSelf));ApplySafeArea();combat.gameObject.SetActive(false);
@@ -37,9 +43,9 @@ public sealed class AndroidControls : MonoBehaviour
     static Text Label(Transform parent,string text,Vector2 pos,Vector2 size)
     {var t=Rect("Label",parent,new Vector2(.5f,.5f),new Vector2(.5f,.5f),pos,size).gameObject.AddComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.text=text;t.fontSize=20;t.alignment=TextAnchor.MiddleCenter;t.color=Color.white;t.raycastTarget=false;return t;}
     static RectTransform Box(string title,Transform parent,Vector2 anchor,Vector2 pos,Vector2 size)
-    {var box=Rect(title,parent,anchor,anchor,pos,size);box.gameObject.AddComponent<Image>().color=new Color(.04f,.08f,.10f,.60f);Label(box,title,Vector2.zero,size);return box;}
-    void Arrow(string text,Vector2 pos,MobileDirection direction)
-    {var box=Box(text,combat,Vector2.zero,pos,new Vector2(84,84));box.GetComponentInChildren<Text>().fontSize=38;box.gameObject.AddComponent<MobileDPadButton>().direction=direction;}
+    {var box=Rect(title,parent,anchor,anchor,pos,size);box.gameObject.AddComponent<Image>().color=new Color(.04f,.08f,.10f,.22f);if(title=="FIRE"||title=="JUMP"||title=="RELOAD"||title=="SWITCH"||title=="SCOPE"||title=="INSPECT"||title=="LOOK SPEED")Icon(box,title);else Label(box,title,Vector2.zero,size);return box;}
+    static void Icon(RectTransform parent,string symbol)
+    {var rect=Rect("Icon "+symbol,parent,new Vector2(.5f,.5f),new Vector2(.5f,.5f),Vector2.zero,parent.sizeDelta);var icon=rect.gameObject.AddComponent<TouchControlIcon>();icon.symbol=symbol;icon.color=new Color(.9f,.96f,.94f,.8f);icon.raycastTarget=false;}
     Button Add(string text,Vector2 pos,UnityAction action)
     {var b=Box(text,combat,Vector2.right,pos,new Vector2(135,65)).gameObject.AddComponent<Button>();b.onClick.AddListener(action);return b;}
     void Option(string text,float x,UnityAction action)
@@ -51,7 +57,7 @@ public sealed class AndroidControls : MonoBehaviour
     {
         if(Screen.safeArea!=lastSafe||Screen.width!=width||Screen.height!=height)ApplySafeArea();
         if(owner==null||!owner.gameObject.activeInHierarchy||!owner.IsLocalPlayerHealth){owner=PlayerHealth.FindLocalPlayer();loadout=owner!=null?owner.GetComponent<PlayerLoadout>():null;}
-        bool active=owner!=null&&owner.CanAct&&WaveManager.Instance!=null&&WaveManager.Instance.RunActive&&loadout!=null&&!loadout.ShopOpen;
+        bool active=!GameOverlay.BlockInput&&owner!=null&&owner.CanAct&&WaveManager.Instance!=null&&WaveManager.Instance.RunActive&&loadout!=null&&!loadout.ShopOpen;
         if(combat.gameObject.activeSelf!=active){combat.gameObject.SetActive(active);options.SetActive(false);}
         if(active){scope.interactable=loadout.SecondarySelected;inspect.interactable=loadout.SecondarySelected&&!loadout.Reloading;swap.interactable=loadout.Unlocked;}
     }

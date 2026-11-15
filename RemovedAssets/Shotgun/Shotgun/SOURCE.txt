@@ -1,0 +1,1 @@
+User-supplied shotgun-animation-set/source/shotgun.fbx. No source texture or attribution metadata was included in this folder. Hands reuse project pistol materials; gunmetal material created for this project.

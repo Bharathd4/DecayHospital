@@ -50,15 +50,15 @@ public static class WindowsReadiness
             var pc = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/PC_RPAsset.asset");
             if (pc == null) throw new InvalidOperationException("PC render pipeline missing.");
             pc.renderScale = 1;
-            pc.msaaSampleCount = 4;
+            pc.msaaSampleCount = 2;
             pc.supportsHDR = true;
-            pc.shadowDistance = 50;
+            pc.shadowDistance = 35;
             pc.shadowCascadeCount = 2;
-            pc.mainLightShadowmapResolution = 2048;
+            pc.mainLightShadowmapResolution = 1024;
             pc.useAdaptivePerformance = false;
             var serializedPC = new SerializedObject(pc);
             serializedPC.FindProperty("m_SoftShadowsSupported").boolValue = true;
-            serializedPC.FindProperty("m_AdditionalLightsPerObjectLimit").intValue = 4;
+            serializedPC.FindProperty("m_AdditionalLightsPerObjectLimit").intValue = 2;
             serializedPC.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(pc);
 
@@ -75,7 +75,7 @@ public static class WindowsReadiness
             if (quality < 0) throw new InvalidOperationException("PC quality level missing.");
             QualitySettings.SetQualityLevel(quality, true);
             QualitySettings.vSyncCount = 1;
-            QualitySettings.lodBias = 2;
+            QualitySettings.lodBias = 1;
             QualitySettings.streamingMipmapsMemoryBudget = 512;
             AssetDatabase.SaveAssets();
             string report = "Windows settings prepared; no build started.\n" +

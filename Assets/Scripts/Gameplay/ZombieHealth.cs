@@ -78,6 +78,7 @@ public class ZombieHealth : MonoBehaviour
             playerHealth != null ? playerHealth.CurrentHealth - healthBefore : 0,
             PistolRaycast.Instance != null ? PistolRaycast.Instance.ReserveAmmo - ammoBefore : 0);
 
+        GetComponent<ZombieAppearance>()?.ShowDeath();
         Destroy(gameObject);
     }
 }

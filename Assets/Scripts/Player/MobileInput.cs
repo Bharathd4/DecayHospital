@@ -10,6 +10,8 @@ public enum MobileDirection
 
 public class MobileInput : MonoBehaviour
 {
+    private static Vector2 joystick;
+    public static void SetJoystick(Vector2 value){joystick=Vector2.ClampMagnitude(value,1f);}
     private static bool up;
     private static bool down;
     private static bool left;
@@ -20,6 +22,7 @@ public class MobileInput : MonoBehaviour
     {
         get
         {
+            if(joystick.sqrMagnitude>0)return joystick;
             float x = (right ? 1f : 0f) - (left ? 1f : 0f);
             float y = (up ? 1f : 0f) - (down ? 1f : 0f);
 
@@ -53,6 +56,7 @@ public class MobileInput : MonoBehaviour
 
     public void ResetInput()
     {
+        joystick=Vector2.zero;
         up = down = left = right = false;
         jumpPressed = false;
     }

@@ -1,0 +1,2882 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &224358395029255575
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2563564554593563282}
+  m_Layer: 0
+  m_Name: ValveBiped.bone6
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2563564554593563282
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224358395029255575}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.20993605, y: -0.47459576, z: 0.24080162, w: 0.82018316}
+  m_LocalPosition: {x: -0.038862847, y: 0.00339842, z: -0.032081734}
+  m_LocalScale: {x: 0.9999999, y: 0.9999999, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6537794064926265527}
+  m_Father: {fileID: 3103481392911476036}
+  m_LocalEulerAnglesHint: {x: -6.6500683, y: -62.322346, z: 36.748074}
+--- !u!1 &299673671307628421
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4618135469882810202}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_Spine4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4618135469882810202
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299673671307628421}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.004608497, y: 0.09047702, z: 0.012286815, w: 0.9958121}
+  m_LocalPosition: {x: -0.09183997, y: 0.000000011920928, z: 0.00000009357929}
+  m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4524007182342770140}
+  - {fileID: 691483885780574473}
+  - {fileID: 4943015695016697821}
+  m_Father: {fileID: 1230321455532165580}
+  m_LocalEulerAnglesHint: {x: -0.65328586, y: 10.375274, z: 1.3545024}
+--- !u!1 &381912803819307918
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1259689680743815823}
+  - component: {fileID: 5244307426751144436}
+  m_Layer: 0
+  m_Name: Headcrab_4_reference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1259689680743815823
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381912803819307918}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3647425910080579739}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!137 &5244307426751144436
+SkinnedMeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 381912803819307918}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 3
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a190cd31f87ce3b42944c245a2afcab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  serializedVersion: 2
+  m_Quality: 0
+  m_UpdateWhenOffscreen: 0
+  m_SkinnedMotionVectors: 1
+  m_Mesh: {fileID: -2080004939367672371, guid: 3e5e8358770c04e40aa33fbc683a1e99, type: 3}
+  m_Bones:
+  - {fileID: 4659644262277311365}
+  - {fileID: 6088079961363308206}
+  - {fileID: 2757455528250640377}
+  - {fileID: 1230321455532165580}
+  - {fileID: 4618135469882810202}
+  - {fileID: 4524007182342770140}
+  - {fileID: 4675764734457591597}
+  - {fileID: 1867459187213094387}
+  - {fileID: 6210409936433454605}
+  - {fileID: 4505725215348732061}
+  - {fileID: 4068199412367200004}
+  - {fileID: 6493801341668935505}
+  - {fileID: 1329535542924288984}
+  - {fileID: 1889370131276913763}
+  - {fileID: 2963340421032553069}
+  - {fileID: 7187489349080627619}
+  - {fileID: 691483885780574473}
+  - {fileID: 6801016306697974112}
+  - {fileID: 8394763556752313147}
+  - {fileID: 6418573316151608934}
+  - {fileID: 7779620301887725532}
+  - {fileID: 4943015695016697821}
+  - {fileID: 3153916314050682314}
+  - {fileID: 1220971102300392949}
+  - {fileID: 2410180038680013711}
+  - {fileID: 1090535296598047665}
+  - {fileID: 5006363382902479381}
+  - {fileID: 5265758693265734884}
+  - {fileID: 3052829149911018012}
+  - {fileID: 6121231802889555180}
+  - {fileID: 2710535056256882593}
+  - {fileID: 7893617678586757947}
+  - {fileID: 6075491890117938053}
+  - {fileID: 2563352201846296555}
+  - {fileID: 3103481392911476036}
+  - {fileID: 3415779843145750190}
+  - {fileID: 2875991387695722904}
+  - {fileID: 302178467290533848}
+  - {fileID: 5263738159675107841}
+  - {fileID: 2068765735631931312}
+  - {fileID: 7289013904904873556}
+  - {fileID: 319705474747468528}
+  - {fileID: 4573619659231983676}
+  - {fileID: 2540638102373377704}
+  - {fileID: 2563564554593563282}
+  - {fileID: 6537794064926265527}
+  m_BlendShapeWeights: []
+  m_RootBone: {fileID: 4659644262277311365}
+  m_AABB:
+    m_Center: {x: 6.3950577, y: 13.620016, z: 2.3998013}
+    m_Extent: {x: 22.314245, y: 23.431849, z: 21.343008}
+  m_DirtyAABB: 0
+--- !u!1 &410729930432243951
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6087426122779142728}
+  - component: {fileID: 4622263095157281968}
+  m_Layer: 0
+  m_Name: Headcrab_1_reference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6087426122779142728
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410729930432243951}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3647425910080579739}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!137 &4622263095157281968
+SkinnedMeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410729930432243951}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 3
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a190cd31f87ce3b42944c245a2afcab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  serializedVersion: 2
+  m_Quality: 0
+  m_UpdateWhenOffscreen: 0
+  m_SkinnedMotionVectors: 1
+  m_Mesh: {fileID: -3117359749474036237, guid: 3e5e8358770c04e40aa33fbc683a1e99, type: 3}
+  m_Bones:
+  - {fileID: 4659644262277311365}
+  - {fileID: 6088079961363308206}
+  - {fileID: 2757455528250640377}
+  - {fileID: 1230321455532165580}
+  - {fileID: 4618135469882810202}
+  - {fileID: 4524007182342770140}
+  - {fileID: 4675764734457591597}
+  - {fileID: 1867459187213094387}
+  - {fileID: 6210409936433454605}
+  - {fileID: 4505725215348732061}
+  - {fileID: 4068199412367200004}
+  - {fileID: 6493801341668935505}
+  - {fileID: 1329535542924288984}
+  - {fileID: 1889370131276913763}
+  - {fileID: 2963340421032553069}
+  - {fileID: 7187489349080627619}
+  - {fileID: 691483885780574473}
+  - {fileID: 6801016306697974112}
+  - {fileID: 8394763556752313147}
+  - {fileID: 6418573316151608934}
+  - {fileID: 7779620301887725532}
+  - {fileID: 4943015695016697821}
+  - {fileID: 3153916314050682314}
+  - {fileID: 1220971102300392949}
+  - {fileID: 2410180038680013711}
+  - {fileID: 1090535296598047665}
+  - {fileID: 5006363382902479381}
+  - {fileID: 5265758693265734884}
+  - {fileID: 3052829149911018012}
+  - {fileID: 6121231802889555180}
+  - {fileID: 2710535056256882593}
+  - {fileID: 7893617678586757947}
+  - {fileID: 6075491890117938053}
+  - {fileID: 2563352201846296555}
+  - {fileID: 3103481392911476036}
+  - {fileID: 3415779843145750190}
+  - {fileID: 2875991387695722904}
+  - {fileID: 302178467290533848}
+  - {fileID: 5263738159675107841}
+  - {fileID: 2068765735631931312}
+  - {fileID: 7289013904904873556}
+  - {fileID: 319705474747468528}
+  - {fileID: 4573619659231983676}
+  - {fileID: 2540638102373377704}
+  - {fileID: 2563564554593563282}
+  - {fileID: 6537794064926265527}
+  m_BlendShapeWeights: []
+  m_RootBone: {fileID: 4659644262277311365}
+  m_AABB:
+    m_Center: {x: 2.4300146, y: 18.294752, z: 10.3101845}
+    m_Extent: {x: 14.390487, y: 18.33227, z: 16.44794}
+  m_DirtyAABB: 0
+--- !u!1 &468793091336502731
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8190373973904479817}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Toe0_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8190373973904479817
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468793091336502731}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989234, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6121231802889555180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &716761829718965306
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7779620301887725532}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Finger3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7779620301887725532
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716761829718965306}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.168689, y: -0.123571604, z: -0.23292585, w: 0.94974715}
+  m_LocalPosition: {x: -0.059281863, y: -0.002496705, z: -0.006981194}
+  m_LocalScale: {x: 1, y: 1, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 232683468492150373}
+  m_Father: {fileID: 6418573316151608934}
+  m_LocalEulerAnglesHint: {x: 15.239695, y: -18.94902, z: -30.117622}
+--- !u!1 &847689209386172961
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 584181046298970030}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Toe0_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &584181046298970030
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 847689209386172961}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989234, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2563352201846296555}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &904489144692985181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4955572145468827484}
+  - component: {fileID: 3077945545206291076}
+  m_Layer: 0
+  m_Name: Zombie_poison_reference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4955572145468827484
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904489144692985181}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3647425910080579739}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!137 &3077945545206291076
+SkinnedMeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904489144692985181}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 3
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e936e5967fb1cd845a718a08d024ea1f, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  serializedVersion: 2
+  m_Quality: 0
+  m_UpdateWhenOffscreen: 0
+  m_SkinnedMotionVectors: 1
+  m_Mesh: {fileID: -907811266621872793, guid: 3e5e8358770c04e40aa33fbc683a1e99, type: 3}
+  m_Bones:
+  - {fileID: 4659644262277311365}
+  - {fileID: 6088079961363308206}
+  - {fileID: 2757455528250640377}
+  - {fileID: 1230321455532165580}
+  - {fileID: 4618135469882810202}
+  - {fileID: 4524007182342770140}
+  - {fileID: 4675764734457591597}
+  - {fileID: 1867459187213094387}
+  - {fileID: 6210409936433454605}
+  - {fileID: 4505725215348732061}
+  - {fileID: 4068199412367200004}
+  - {fileID: 6493801341668935505}
+  - {fileID: 1329535542924288984}
+  - {fileID: 1889370131276913763}
+  - {fileID: 2963340421032553069}
+  - {fileID: 7187489349080627619}
+  - {fileID: 691483885780574473}
+  - {fileID: 6801016306697974112}
+  - {fileID: 8394763556752313147}
+  - {fileID: 6418573316151608934}
+  - {fileID: 7779620301887725532}
+  - {fileID: 4943015695016697821}
+  - {fileID: 3153916314050682314}
+  - {fileID: 1220971102300392949}
+  - {fileID: 2410180038680013711}
+  - {fileID: 1090535296598047665}
+  - {fileID: 5006363382902479381}
+  - {fileID: 5265758693265734884}
+  - {fileID: 3052829149911018012}
+  - {fileID: 6121231802889555180}
+  - {fileID: 2710535056256882593}
+  - {fileID: 7893617678586757947}
+  - {fileID: 6075491890117938053}
+  - {fileID: 2563352201846296555}
+  - {fileID: 3103481392911476036}
+  - {fileID: 3415779843145750190}
+  - {fileID: 2875991387695722904}
+  - {fileID: 302178467290533848}
+  - {fileID: 5263738159675107841}
+  - {fileID: 2068765735631931312}
+  - {fileID: 7289013904904873556}
+  - {fileID: 319705474747468528}
+  - {fileID: 4573619659231983676}
+  - {fileID: 2540638102373377704}
+  - {fileID: 2563564554593563282}
+  - {fileID: 6537794064926265527}
+  m_BlendShapeWeights: []
+  m_RootBone: {fileID: 4659644262277311365}
+  m_AABB:
+    m_Center: {x: 2.103857, y: -6.2598686, z: 12.65867}
+    m_Extent: {x: 25.902233, y: 35.06017, z: 23.629393}
+  m_DirtyAABB: 0
+--- !u!1 &1049848320733277278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5263738159675107841}
+  m_Layer: 0
+  m_Name: ValveBiped.bone2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5263738159675107841
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049848320733277278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.0000000093843004, y: -0.000000007902569, z: -0.33334425, w: 0.94280523}
+  m_LocalPosition: {x: -0.101855785, y: 0.000000022053719, z: 0.000000057220458}
+  m_LocalScale: {x: 0.99999994, y: 0.9999999, z: 0.9999998}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1550039570855617045}
+  m_Father: {fileID: 302178467290533848}
+  m_LocalEulerAnglesHint: {x: 0.0000007119907, y: -0.0000012122393, z: -38.943764}
+--- !u!1 &1108640962819148570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2563352201846296555}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Toe0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2563352201846296555
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108640962819148570}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.046668686, y: 0.013040161, z: -0.30616644, w: 0.95074403}
+  m_LocalPosition: {x: -0.06879454, y: -0.0000000035762786, z: 0.000000008363276}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 584181046298970030}
+  m_Father: {fileID: 6075491890117938053}
+  m_LocalEulerAnglesHint: {x: -4.6319656, y: 3.069506, z: -35.824223}
+--- !u!1 &1244373165287402379
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2710535056256882593}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Thigh
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2710535056256882593
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1244373165287402379}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.13203572, y: 0.5783317, z: 0.4529495, w: 0.6655342}
+  m_LocalPosition: {x: 0.038904402, y: -0.00000012099743, z: -0.00000086069105}
+  m_LocalScale: {x: 0.9999999, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7893617678586757947}
+  m_Father: {fileID: 1090535296598047665}
+  m_LocalEulerAnglesHint: {x: -20.374908, y: 71.580826, z: 53.712654}
+--- !u!1 &1349068381211965175
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6088079961363308206}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_Spine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6088079961363308206
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349068381211965175}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.21880807, y: 0.10290403, z: -0.7550178, w: 0.60949326}
+  m_LocalPosition: {x: -0.0000000474552, y: 0.033451267, z: -0.029819883}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2757455528250640377}
+  - {fileID: 2410180038680013711}
+  m_Father: {fileID: 4659644262277311365}
+  m_LocalEulerAnglesHint: {x: 24.968048, y: -13.067561, z: -105.08029}
+--- !u!1 &1605712799803123363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6901556221169501517}
+  - component: {fileID: 7184282509237302539}
+  m_Layer: 0
+  m_Name: Headcrab_2_reference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6901556221169501517
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605712799803123363}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3647425910080579739}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!137 &7184282509237302539
+SkinnedMeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1605712799803123363}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 3
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a190cd31f87ce3b42944c245a2afcab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  serializedVersion: 2
+  m_Quality: 0
+  m_UpdateWhenOffscreen: 0
+  m_SkinnedMotionVectors: 1
+  m_Mesh: {fileID: 4718964555223836640, guid: 3e5e8358770c04e40aa33fbc683a1e99, type: 3}
+  m_Bones:
+  - {fileID: 4659644262277311365}
+  - {fileID: 6088079961363308206}
+  - {fileID: 2757455528250640377}
+  - {fileID: 1230321455532165580}
+  - {fileID: 4618135469882810202}
+  - {fileID: 4524007182342770140}
+  - {fileID: 4675764734457591597}
+  - {fileID: 1867459187213094387}
+  - {fileID: 6210409936433454605}
+  - {fileID: 4505725215348732061}
+  - {fileID: 4068199412367200004}
+  - {fileID: 6493801341668935505}
+  - {fileID: 1329535542924288984}
+  - {fileID: 1889370131276913763}
+  - {fileID: 2963340421032553069}
+  - {fileID: 7187489349080627619}
+  - {fileID: 691483885780574473}
+  - {fileID: 6801016306697974112}
+  - {fileID: 8394763556752313147}
+  - {fileID: 6418573316151608934}
+  - {fileID: 7779620301887725532}
+  - {fileID: 4943015695016697821}
+  - {fileID: 3153916314050682314}
+  - {fileID: 1220971102300392949}
+  - {fileID: 2410180038680013711}
+  - {fileID: 1090535296598047665}
+  - {fileID: 5006363382902479381}
+  - {fileID: 5265758693265734884}
+  - {fileID: 3052829149911018012}
+  - {fileID: 6121231802889555180}
+  - {fileID: 2710535056256882593}
+  - {fileID: 7893617678586757947}
+  - {fileID: 6075491890117938053}
+  - {fileID: 2563352201846296555}
+  - {fileID: 3103481392911476036}
+  - {fileID: 3415779843145750190}
+  - {fileID: 2875991387695722904}
+  - {fileID: 302178467290533848}
+  - {fileID: 5263738159675107841}
+  - {fileID: 2068765735631931312}
+  - {fileID: 7289013904904873556}
+  - {fileID: 319705474747468528}
+  - {fileID: 4573619659231983676}
+  - {fileID: 2540638102373377704}
+  - {fileID: 2563564554593563282}
+  - {fileID: 6537794064926265527}
+  m_BlendShapeWeights: []
+  m_RootBone: {fileID: 4659644262277311365}
+  m_AABB:
+    m_Center: {x: -7.9487605, y: 18.421558, z: 1.6538944}
+    m_Extent: {x: 16.866283, y: 20.246914, z: 20.964739}
+  m_DirtyAABB: 0
+--- !u!1 &1645781741504303699
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5347534794556478636}
+  m_Layer: 0
+  m_Name: ValveBiped.bone5_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5347534794556478636
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1645781741504303699}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989255, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 319705474747468528}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1661388901205012871
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4068199412367200004}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger11
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4068199412367200004
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661388901205012871}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.032577433, y: 0.01735387, z: -0.39341912, w: 0.91861796}
+  m_LocalPosition: {x: -0.05293, y: 0.000000018179417, z: -0.000000013113022}
+  m_LocalScale: {x: 0.9999997, y: 1, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3556181692006158568}
+  m_Father: {fileID: 4505725215348732061}
+  m_LocalEulerAnglesHint: {x: -2.647878, y: 3.30079, z: -46.444572}
+--- !u!1 &1739539351808668830
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5005489479973078811}
+  m_Layer: 0
+  m_Name: ValveBiped.Headcrab_Cube3_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5005489479973078811
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739539351808668830}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.002598916, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2410180038680013711}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1907954531511437720
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 119109964229075421}
+  m_Layer: 0
+  m_Name: poison.qc_skeleton
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &119109964229075421
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907954531511437720}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071067}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4659644262277311365}
+  - {fileID: 3103481392911476036}
+  m_Father: {fileID: 3647425910080579739}
+  m_LocalEulerAnglesHint: {x: -89.98021, y: 0, z: 0}
+--- !u!1 &1945931023605189558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6493801341668935505}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6493801341668935505
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1945931023605189558}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.07002705, y: 0.023396555, z: -0.17294788, w: 0.9821598}
+  m_LocalPosition: {x: -0.057397097, y: 0.0004759559, z: -0.0061288117}
+  m_LocalScale: {x: 0.9999997, y: 1, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1329535542924288984}
+  m_Father: {fileID: 6210409936433454605}
+  m_LocalEulerAnglesHint: {x: -7.4385467, y: 4.0585594, z: -20.237526}
+--- !u!1 &2080299697548219650
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4943015695016697821}
+  m_Layer: 0
+  m_Name: ValveBiped.Headcrab_Cube1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4943015695016697821
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2080299697548219650}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.55456966, y: 0.42857453, z: -0.5182328, w: -0.49011338}
+  m_LocalPosition: {x: -0.12937187, y: -0.009102144, z: -0.035773717}
+  m_LocalScale: {x: 0.99999994, y: 1, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2118432879881356156}
+  m_Father: {fileID: 4618135469882810202}
+  m_LocalEulerAnglesHint: {x: -5.7046933, y: -88.98924, z: 98.79984}
+--- !u!1 &2343134051578478923
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6537794064926265527}
+  m_Layer: 0
+  m_Name: ValveBiped.bone7
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6537794064926265527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2343134051578478923}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.000000033468158, y: -0.000000002091756, z: 0.89046824, w: 0.4550455}
+  m_LocalPosition: {x: -0.14678966, y: 0.000000029802322, z: -0.0000000023841857}
+  m_LocalScale: {x: 1.0000001, y: 0.9999998, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8483905170053990181}
+  m_Father: {fileID: 2563564554593563282}
+  m_LocalEulerAnglesHint: {x: 0.0000019586191, y: 0.0000033060219, z: 125.86427}
+--- !u!1 &2589484037700495251
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8394763556752313147}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Forearm
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8394763556752313147
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2589484037700495251}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.0000000013172291, y: -0.000000015806746, z: -0.46788448, w: 0.88378966}
+  m_LocalPosition: {x: -0.12693006, y: -0.0000000500679, z: 0.0000000166893}
+  m_LocalScale: {x: 1, y: 0.9999999, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6418573316151608934}
+  m_Father: {fileID: 6801016306697974112}
+  m_LocalEulerAnglesHint: {x: -0.0000009808905, y: -0.0000015302012, z: -55.794113}
+--- !u!1 &2603787468714581983
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1889370131276913763}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1889370131276913763
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2603787468714581983}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.0839321, y: 0.22210324, z: -0.33998415, w: 0.90996504}
+  m_LocalPosition: {x: -0.055622067, y: 0.0032735197, z: 0.0048643947}
+  m_LocalScale: {x: 1, y: 0.9999998, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2963340421032553069}
+  m_Father: {fileID: 6210409936433454605}
+  m_LocalEulerAnglesHint: {x: -0.098972045, y: 27.470005, z: -40.99791}
+--- !u!1 &2714618747661410135
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3415779843145750190}
+  m_Layer: 0
+  m_Name: ValveBiped.HCB_hipsFront
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3415779843145750190
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2714618747661410135}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071067, y: -6.029154e-14, z: 2.0097178e-14, w: 0.7071069}
+  m_LocalPosition: {x: 0.000027123506, y: -0.008206915, z: 0.038833134}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2875991387695722904}
+  - {fileID: 2068765735631931312}
+  m_Father: {fileID: 3103481392911476036}
+  m_LocalEulerAnglesHint: {x: -90, y: -9.770661e-12, z: 0}
+--- !u!1 &2911253709871196867
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6210409936433454605}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6210409936433454605
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2911253709871196867}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.63612187, y: -0.120187886, z: -0.31394166, w: 0.6945103}
+  m_LocalPosition: {x: -0.11576, y: -0.000000009536743, z: 0.000000021457671}
+  m_LocalScale: {x: 0.9999999, y: 0.99999994, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4505725215348732061}
+  - {fileID: 6493801341668935505}
+  - {fileID: 1889370131276913763}
+  m_Father: {fileID: 1867459187213094387}
+  m_LocalEulerAnglesHint: {x: -73.54657, y: 55.160282, z: -91.298965}
+--- !u!1 &2985775760103773270
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3153916314050682314}
+  m_Layer: 0
+  m_Name: ValveBiped.Headcrab_Cube2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3153916314050682314
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2985775760103773270}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.25144136, y: -0.26045132, z: 0.89714205, w: 0.25313732}
+  m_LocalPosition: {x: -0.10636191, y: -0.10736486, z: -0.052952833}
+  m_LocalScale: {x: 1.0000002, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1742348774191410360}
+  m_Father: {fileID: 1230321455532165580}
+  m_LocalEulerAnglesHint: {x: 19.878412, y: -38.31295, z: 141.51917}
+--- !u!1 &3074727705375103852
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2913977004750812585}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger32_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2913977004750812585
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3074727705375103852}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.002598922, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7187489349080627619}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3226707483919270166
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5265758693265734884}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Calf
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5265758693265734884
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3226707483919270166}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.000000003878724, y: 0.0000000028792073, z: -0.22022398, w: 0.9754493}
+  m_LocalPosition: {x: -0.17591, y: -0.000000016987324, z: 5.9604643e-10}
+  m_LocalScale: {x: 1, y: 0.99999994, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3052829149911018012}
+  m_Father: {fileID: 5006363382902479381}
+  m_LocalEulerAnglesHint: {x: -0.00000036089787, y: 0.0000004197155, z: -25.444378}
+--- !u!1 &3398627100241220368
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4524007182342770140}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Clavicle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4524007182342770140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3398627100241220368}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.011447037, y: 0.11488662, z: 0.77927935, w: 0.61594945}
+  m_LocalPosition: {x: -0.016671048, y: -0.026212703, z: 0.012045574}
+  m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4675764734457591597}
+  m_Father: {fileID: 4618135469882810202}
+  m_LocalEulerAnglesHint: {x: -11.137205, y: 7.2420816, z: 102.64665}
+--- !u!1 &3565181157355399700
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1090535296598047665}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_Pelvis
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1090535296598047665
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3565181157355399700}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.0000000033853904, y: -0.00000000582253, z: -0.0742556, w: 0.99723923}
+  m_LocalPosition: {x: -0.000000004224574, y: 0.000000069588424, z: 0.000000010728836}
+  m_LocalScale: {x: 1, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5006363382902479381}
+  - {fileID: 2710535056256882593}
+  m_Father: {fileID: 4659644262277311365}
+  m_LocalEulerAnglesHint: {x: 0.00000033732184, y: -0.00000069417723, z: -8.516904}
+--- !u!1 &3626908393355525901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2875991387695722904}
+  m_Layer: 0
+  m_Name: ValveBiped.bone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2875991387695722904
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3626908393355525901}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.99989307, y: -0.014623477, z: 0.000000004287762, w: -0.0000002662819}
+  m_LocalPosition: {x: -0.040682163, y: 0.0021849219, z: -0.022491077}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 302178467290533848}
+  m_Father: {fileID: 3415779843145750190}
+  m_LocalEulerAnglesHint: {x: -0.000030503206, y: 180, z: -178.3242}
+--- !u!1 &3651998562830127896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3647425910080579739}
+  - component: {fileID: 7814074157377283258}
+  m_Layer: 0
+  m_Name: poison
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3647425910080579739
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3651998562830127896}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.11317927, y: 0.04934478, z: -0.36554748}
+  m_LocalScale: {x: 0.043385237, y: 0.043385237, z: 0.043385237}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6087426122779142728}
+  - {fileID: 6901556221169501517}
+  - {fileID: 7665919672736169337}
+  - {fileID: 1259689680743815823}
+  - {fileID: 788299539654223018}
+  - {fileID: 119109964229075421}
+  - {fileID: 4955572145468827484}
+  m_Father: {fileID: 1541601492904389160}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!111 &7814074157377283258
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3651998562830127896}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 0}
+  m_Animations:
+  - {fileID: 7400000, guid: 467e45b4dec7f1f44be874abb99e0857, type: 2}
+  - {fileID: 7400000, guid: 10fc838a1408fa24b996a9e7ab01023c, type: 2}
+  - {fileID: 7400000, guid: b0d8e22757774ba4a81fed13deb3c896, type: 2}
+  - {fileID: 7400000, guid: 1c8bec300d2e1834b85873a56f137a82, type: 2}
+  - {fileID: 7400000, guid: 059c209478bebc747a71b299b989ad7f, type: 2}
+  - {fileID: 7400000, guid: 311df7c0f423e5741ad353293374d443, type: 2}
+  - {fileID: 7400000, guid: 716eb4571ec528f4cbf4e440fadd00ab, type: 2}
+  - {fileID: 7400000, guid: 0b58b3c7b173f3e4fb4b971cb414fb7b, type: 2}
+  - {fileID: 7400000, guid: d16bddbcd9821404086f6bfe3ba946b2, type: 2}
+  - {fileID: 7400000, guid: 8e0c7522b6292424791c8c56d24ea541, type: 2}
+  - {fileID: 7400000, guid: 6630217d706182742928ba2006bd39fc, type: 2}
+  - {fileID: 7400000, guid: 3c111802b0dd5bf4b9215d0a36faa7ed, type: 2}
+  - {fileID: 7400000, guid: af59e91fcf8dac84c9aefad2309402c7, type: 2}
+  - {fileID: 7400000, guid: ceee43e94de945f4282bc50951a5a228, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 0
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
+--- !u!1 &3783065700700538246
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7665919672736169337}
+  - component: {fileID: 3394035830398414218}
+  m_Layer: 0
+  m_Name: Headcrab_3_reference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7665919672736169337
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3783065700700538246}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3647425910080579739}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!137 &3394035830398414218
+SkinnedMeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3783065700700538246}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 3
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a190cd31f87ce3b42944c245a2afcab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  serializedVersion: 2
+  m_Quality: 0
+  m_UpdateWhenOffscreen: 0
+  m_SkinnedMotionVectors: 1
+  m_Mesh: {fileID: 7135440666449495300, guid: 3e5e8358770c04e40aa33fbc683a1e99, type: 3}
+  m_Bones:
+  - {fileID: 4659644262277311365}
+  - {fileID: 6088079961363308206}
+  - {fileID: 2757455528250640377}
+  - {fileID: 1230321455532165580}
+  - {fileID: 4618135469882810202}
+  - {fileID: 4524007182342770140}
+  - {fileID: 4675764734457591597}
+  - {fileID: 1867459187213094387}
+  - {fileID: 6210409936433454605}
+  - {fileID: 4505725215348732061}
+  - {fileID: 4068199412367200004}
+  - {fileID: 6493801341668935505}
+  - {fileID: 1329535542924288984}
+  - {fileID: 1889370131276913763}
+  - {fileID: 2963340421032553069}
+  - {fileID: 7187489349080627619}
+  - {fileID: 691483885780574473}
+  - {fileID: 6801016306697974112}
+  - {fileID: 8394763556752313147}
+  - {fileID: 6418573316151608934}
+  - {fileID: 7779620301887725532}
+  - {fileID: 4943015695016697821}
+  - {fileID: 3153916314050682314}
+  - {fileID: 1220971102300392949}
+  - {fileID: 2410180038680013711}
+  - {fileID: 1090535296598047665}
+  - {fileID: 5006363382902479381}
+  - {fileID: 5265758693265734884}
+  - {fileID: 3052829149911018012}
+  - {fileID: 6121231802889555180}
+  - {fileID: 2710535056256882593}
+  - {fileID: 7893617678586757947}
+  - {fileID: 6075491890117938053}
+  - {fileID: 2563352201846296555}
+  - {fileID: 3103481392911476036}
+  - {fileID: 3415779843145750190}
+  - {fileID: 2875991387695722904}
+  - {fileID: 302178467290533848}
+  - {fileID: 5263738159675107841}
+  - {fileID: 2068765735631931312}
+  - {fileID: 7289013904904873556}
+  - {fileID: 319705474747468528}
+  - {fileID: 4573619659231983676}
+  - {fileID: 2540638102373377704}
+  - {fileID: 2563564554593563282}
+  - {fileID: 6537794064926265527}
+  m_BlendShapeWeights: []
+  m_RootBone: {fileID: 4659644262277311365}
+  m_AABB:
+    m_Center: {x: 0.13140297, y: 8.297054, z: -1.855566}
+    m_Extent: {x: 19.376806, y: 17.916363, z: 15.023794}
+  m_DirtyAABB: 0
+--- !u!1 &3836269844249441913
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2118432879881356156}
+  m_Layer: 0
+  m_Name: ValveBiped.Headcrab_Cube1_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2118432879881356156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3836269844249441913}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989162, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4943015695016697821}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3862605664640229019
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1230321455532165580}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_Spine2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1230321455532165580
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3862605664640229019}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.024644857, y: 0.18011779, z: 0.21507037, w: 0.9595285}
+  m_LocalPosition: {x: -0.036129996, y: -5.9604643e-10, z: -0.000000056028366}
+  m_LocalScale: {x: 1, y: 1.0000001, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4618135469882810202}
+  - {fileID: 3153916314050682314}
+  - {fileID: 1220971102300392949}
+  m_Father: {fileID: 2757455528250640377}
+  m_LocalEulerAnglesHint: {x: -7.1675243, y: 19.73647, z: 24.018717}
+--- !u!1 &3863693569787977258
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1329535542924288984}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger21
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1329535542924288984
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3863693569787977258}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.03181452, y: 0.011998945, z: -0.2677311, w: 0.96289355}
+  m_LocalPosition: {x: -0.056525, y: -0.000000017881392, z: -0.0000000023841857}
+  m_LocalScale: {x: 0.9999999, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3354731358696754319}
+  m_Father: {fileID: 6493801341668935505}
+  m_LocalEulerAnglesHint: {x: -3.14385, y: 2.3041055, z: -31.140259}
+--- !u!1 &3886964992096036540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8483905170053990181}
+  m_Layer: 0
+  m_Name: ValveBiped.bone7_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8483905170053990181
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3886964992096036540}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989227, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6537794064926265527}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3926954561742672644
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7187489349080627619}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger32
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7187489349080627619
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3926954561742672644}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.00577794, y: -0.000058549987, z: -0.6472199, w: 0.7622815}
+  m_LocalPosition: {x: -0.033260006, y: -0.000000017881392, z: 0.0000000035762786}
+  m_LocalScale: {x: 1, y: 1.0000001, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2913977004750812585}
+  m_Father: {fileID: 2963340421032553069}
+  m_LocalEulerAnglesHint: {x: 0.5003729, y: -0.4336614, z: -80.66816}
+--- !u!1 &4300688349545884099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1742348774191410360}
+  m_Layer: 0
+  m_Name: ValveBiped.Headcrab_Cube2_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1742348774191410360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4300688349545884099}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.002598927, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3153916314050682314}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4437689188398233908
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6801016306697974112}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_UpperArm
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6801016306697974112
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4437689188398233908}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.731529, y: 0.29098865, z: -0.29305834, w: 0.5425014}
+  m_LocalPosition: {x: -0.060281437, y: 0.000000036656857, z: -0.00000002503395}
+  m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8394763556752313147}
+  m_Father: {fileID: 691483885780574473}
+  m_LocalEulerAnglesHint: {x: 74.636475, y: -154.7448, z: 155.9994}
+--- !u!1 &4499298963753310493
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1550039570855617045}
+  m_Layer: 0
+  m_Name: ValveBiped.bone2_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1550039570855617045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4499298963753310493}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989234, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5263738159675107841}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4617705820014940982
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1541601492904389160}
+  m_Layer: 0
+  m_Name: Poison
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1541601492904389160
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4617705820014940982}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3647425910080579739}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4875843277358761145
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2068765735631931312}
+  m_Layer: 0
+  m_Name: ValveBiped.bone3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2068765735631931312
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4875843277358761145}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.02576113, y: 0.7070884, z: 0.70663744, w: 0.005086873}
+  m_LocalPosition: {x: 0.040679988, y: 0.0021849016, z: -0.02249104}
+  m_LocalScale: {x: 1, y: 1.0000001, z: 1.0000001}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7289013904904873556}
+  m_Father: {fileID: 3415779843145750190}
+  m_LocalEulerAnglesHint: {x: -88.32438, y: -92.49959, z: -90.00044}
+--- !u!1 &4907495098833926584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4505725215348732061}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4505725215348732061
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4907495098833926584}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.10404558, y: -0.08101185, z: 0.03845204, w: 0.9905216}
+  m_LocalPosition: {x: -0.05591134, y: 0.001334322, z: -0.018650485}
+  m_LocalScale: {x: 0.99999976, y: 0.9999999, z: 0.9999998}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4068199412367200004}
+  m_Father: {fileID: 6210409936433454605}
+  m_LocalEulerAnglesHint: {x: 12.260041, y: -8.97742, z: 3.480089}
+--- !u!1 &5604056873250532850
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 319705474747468528}
+  m_Layer: 0
+  m_Name: ValveBiped.bone5
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &319705474747468528
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5604056873250532850}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.00000002483213, y: 0.0000000033109426, z: 0.8438567, w: 0.53656864}
+  m_LocalPosition: {x: -0.101855785, y: 0.000000056028366, z: 0.000000014305114}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5347534794556478636}
+  m_Father: {fileID: 7289013904904873556}
+  m_LocalEulerAnglesHint: {x: -0.0000018469984, y: -0.0000021976607, z: 115.09928}
+--- !u!1 &5644434021032191782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4573619659231983676}
+  m_Layer: 0
+  m_Name: ValveBiped.bone8
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4573619659231983676
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644434021032191782}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.34706467, y: -0.77363354, z: -0.04341898, w: 0.52834845}
+  m_LocalPosition: {x: 0.038918186, y: -0.00049852615, z: -0.03208425}
+  m_LocalScale: {x: 0.9999999, y: 0.9999998, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2540638102373377704}
+  m_Father: {fileID: 3103481392911476036}
+  m_LocalEulerAnglesHint: {x: -25.716774, y: -119.082634, z: 33.032494}
+--- !u!1 &5837562319015992025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2757455528250640377}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_Spine1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2757455528250640377
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5837562319015992025}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.026457509, y: 0.17582066, z: 0.0014727602, w: 0.98406553}
+  m_LocalPosition: {x: -0.04126703, y: 0.000000010803341, z: -0.000000033676624}
+  m_LocalScale: {x: 0.9999999, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1230321455532165580}
+  m_Father: {fileID: 6088079961363308206}
+  m_LocalEulerAnglesHint: {x: -3.01456, y: 20.269695, z: -0.3674887}
+--- !u!1 &6017449919754843283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1220971102300392949}
+  m_Layer: 0
+  m_Name: ValveBiped.Headcrab_Cube4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1220971102300392949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6017449919754843283}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.43979925, y: -0.40055585, z: 0.3163632, w: 0.73894924}
+  m_LocalPosition: {x: -0.07514538, y: 0.07672322, z: -0.06630683}
+  m_LocalScale: {x: 0.9999999, y: 0.9999999, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 272267980621410721}
+  m_Father: {fileID: 1230321455532165580}
+  m_LocalEulerAnglesHint: {x: -23.361828, y: -71.43604, z: 63.265163}
+--- !u!1 &6050970849269547198
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6121231802889555180}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Toe0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6121231802889555180
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6050970849269547198}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.04151238, y: -0.01094747, z: 0.28787723, w: 0.95670456}
+  m_LocalPosition: {x: -0.06879454, y: 0.000000003722962, z: -0.0000000032843672}
+  m_LocalScale: {x: 1, y: 1.0000001, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8190373973904479817}
+  m_Father: {fileID: 3052829149911018012}
+  m_LocalEulerAnglesHint: {x: -4.1936183, y: -2.577364, z: 33.58799}
+--- !u!1 &6084932456074080576
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3103481392911476036}
+  m_Layer: 0
+  m_Name: ValveBiped.HC5_Bodybox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3103481392911476036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6084932456074080576}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.55556935, y: 0.0000000018836406, z: 0.0000018027746, w: 0.8314702}
+  m_LocalPosition: {x: 0.035117205, y: -0.0034252899, z: 0.5396875}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2563564554593563282}
+  - {fileID: 4573619659231983676}
+  - {fileID: 3415779843145750190}
+  m_Father: {fileID: 119109964229075421}
+  m_LocalEulerAnglesHint: {x: 67.49987, y: 0.00030037866, z: 0.00044916093}
+--- !u!1 &6144679492252429466
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4675764734457591597}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_UpperArm
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4675764734457591597
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6144679492252429466}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.77337927, y: -0.46015203, z: -0.18028338, w: -0.39704224}
+  m_LocalPosition: {x: -0.060281422, y: -0.000000013709068, z: 0.000000023841856}
+  m_LocalScale: {x: 1, y: 1.0000001, z: 0.99999976}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1867459187213094387}
+  m_Father: {fileID: 4524007182342770140}
+  m_LocalEulerAnglesHint: {x: -51.264603, y: 172.04987, z: -114.67635}
+--- !u!1 &6156521949302364920
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3556181692006158568}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger11_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3556181692006158568
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6156521949302364920}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989276, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4068199412367200004}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6183000049630247510
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1867459187213094387}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Forearm
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1867459187213094387
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183000049630247510}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.000000023058872, y: -0.0000000046117714, z: 0.5894866, w: 0.8077782}
+  m_LocalPosition: {x: -0.12692995, y: -0.000000014305114, z: 0.000000009536743}
+  m_LocalScale: {x: 1, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6210409936433454605}
+  m_Father: {fileID: 4675764734457591597}
+  m_LocalEulerAnglesHint: {x: 0.0000024459603, y: 0.0000011307444, z: 72.241165}
+--- !u!1 &6602347507646775314
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7289013904904873556}
+  m_Layer: 0
+  m_Name: ValveBiped.bone4
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7289013904904873556
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6602347507646775314}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.064191945, y: -0.5932137, z: 0.10938634, w: 0.79499155}
+  m_LocalPosition: {x: -0.030909935, y: 0.000000021457671, z: -0.000000021457671}
+  m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 0.9999999}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 319705474747468528}
+  m_Father: {fileID: 2068765735631931312}
+  m_LocalEulerAnglesHint: {x: 1.5881467, y: -73.25788, z: 14.488022}
+--- !u!1 &6854477141942865297
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 232683468492150373}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Finger3_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &232683468492150373
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6854477141942865297}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989274, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7779620301887725532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6977381897080772475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 272267980621410721}
+  m_Layer: 0
+  m_Name: ValveBiped.Headcrab_Cube4_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &272267980621410721
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6977381897080772475}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.002598929, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1220971102300392949}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7150617940782590186
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6418573316151608934}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Hand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6418573316151608934
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7150617940782590186}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.31079787, y: -0.00076133956, z: -0.06906413, w: 0.94796324}
+  m_LocalPosition: {x: -0.11598292, y: 0.0013518261, z: 0.0010748255}
+  m_LocalScale: {x: 1, y: 0.99999994, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7779620301887725532}
+  m_Father: {fileID: 8394763556752313147}
+  m_LocalEulerAnglesHint: {x: -36.11125, y: 2.9435878, z: -9.293654}
+--- !u!1 &7533942319224194132
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 302178467290533848}
+  m_Layer: 0
+  m_Name: ValveBiped.bone1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &302178467290533848
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7533942319224194132}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.6583928, y: -0.27064207, z: -0.54567885, w: 0.44216123}
+  m_LocalPosition: {x: -0.030907726, y: -0.000000030249357, z: 0.000000026066827}
+  m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000002}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5263738159675107841}
+  m_Father: {fileID: 2875991387695722904}
+  m_LocalEulerAnglesHint: {x: 16.670313, y: -90.80483, z: -118.86735}
+--- !u!1 &7613737282496772537
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2410180038680013711}
+  m_Layer: 0
+  m_Name: ValveBiped.Headcrab_Cube3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2410180038680013711
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7613737282496772537}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.40224174, y: -0.1702371, z: 0.78730774, w: 0.43516365}
+  m_LocalPosition: {x: -0.042407885, y: -0.040152535, z: -0.08460056}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5005489479973078811}
+  m_Father: {fileID: 6088079961363308206}
+  m_LocalEulerAnglesHint: {x: -4.704913, y: -51.644943, z: 124.416756}
+--- !u!1 &7615603368499532446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3105755616824709994}
+  m_Layer: 0
+  m_Name: ValveBiped.bone9_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3105755616824709994
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7615603368499532446}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989222, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2540638102373377704}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7624984632544801083
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5006363382902479381}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Thigh
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5006363382902479381
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7624984632544801083}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.6775559, y: 0.30512172, z: -0.6303025, w: -0.22480574}
+  m_LocalPosition: {x: -0.03890452, y: -0.00000005632639, z: -0.00000086795535}
+  m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5265758693265734884}
+  m_Father: {fileID: 1090535296598047665}
+  m_LocalEulerAnglesHint: {x: 4.5886245, y: -96.009766, z: 135.64467}
+--- !u!1 &7706355041220339483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4659644262277311365}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4659644262277311365
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7706355041220339483}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.8299763, y: 0.049808037, z: 0.033280674, w: 0.5545727}
+  m_LocalPosition: {x: 0.036047425, y: 0.009423495, z: 0.3670127}
+  m_LocalScale: {x: 1, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1090535296598047665}
+  - {fileID: 6088079961363308206}
+  m_Father: {fileID: 119109964229075421}
+  m_LocalEulerAnglesHint: {x: 66.527176, y: 163.89545, z: 162.52763}
+--- !u!1 &7821725117736639307
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 691483885780574473}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Clavicle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &691483885780574473
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7821725117736639307}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.07058495, y: 0.046756897, z: -0.71742535, w: 0.6914712}
+  m_LocalPosition: {x: -0.016590552, y: 0.025696442, z: 0.012163679}
+  m_LocalScale: {x: 0.9999999, y: 0.99999994, z: 1.0000002}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6801016306697974112}
+  m_Father: {fileID: 4618135469882810202}
+  m_LocalEulerAnglesHint: {x: -1.7492692, y: 9.556396, z: -92.25694}
+--- !u!1 &8072253303344678765
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2540638102373377704}
+  m_Layer: 0
+  m_Name: ValveBiped.bone9
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2540638102373377704
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8072253303344678765}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.000000015277383, y: -0.0000000071294464, z: 0.9144131, w: 0.40478233}
+  m_LocalPosition: {x: -0.14659643, y: -0.000000023841856, z: 0}
+  m_LocalScale: {x: 1, y: 0.9999998, z: 0.9999998}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3105755616824709994}
+  m_Father: {fileID: 4573619659231983676}
+  m_LocalEulerAnglesHint: {x: 0.0000014556878, y: 0.0000012701288, z: 132.24503}
+--- !u!1 &8203971831272026421
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3052829149911018012}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Foot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3052829149911018012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8203971831272026421}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.07738817, y: -0.052803196, z: 0.4991327, w: 0.86144614}
+  m_LocalPosition: {x: -0.17699577, y: -0.0000000148266555, z: 0.0000000023841857}
+  m_LocalScale: {x: 1, y: 1, z: 0.99999994}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6121231802889555180}
+  m_Father: {fileID: 5265758693265734884}
+  m_LocalEulerAnglesHint: {x: 10.721951, y: -0.8001097, z: 60.101994}
+--- !u!1 &8321441785039453409
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2963340421032553069}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger31
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2963340421032553069
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8321441785039453409}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.033704218, y: 0.010317649, z: -0.21453878, w: 0.9760793}
+  m_LocalPosition: {x: -0.051584974, y: 0.000000029206275, z: 0.0000000011920929}
+  m_LocalScale: {x: 0.99999976, y: 0.99999994, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7187489349080627619}
+  m_Father: {fileID: 1889370131276913763}
+  m_LocalEulerAnglesHint: {x: -3.5183902, y: 1.9867711, z: -24.853617}
+--- !u!1 &8780686923646142499
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3354731358696754319}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_L_Finger21_end
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3354731358696754319
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8780686923646142499}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0, y: 0.0025989192, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1329535542924288984}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8883892345677635904
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 788299539654223018}
+  - component: {fileID: 118306169450580160}
+  m_Layer: 0
+  m_Name: Headcrab_5_reference
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &788299539654223018
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8883892345677635904}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3647425910080579739}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!137 &118306169450580160
+SkinnedMeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8883892345677635904}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 3
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a190cd31f87ce3b42944c245a2afcab2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  serializedVersion: 2
+  m_Quality: 0
+  m_UpdateWhenOffscreen: 0
+  m_SkinnedMotionVectors: 1
+  m_Mesh: {fileID: -8139961377108117461, guid: 3e5e8358770c04e40aa33fbc683a1e99, type: 3}
+  m_Bones:
+  - {fileID: 4659644262277311365}
+  - {fileID: 6088079961363308206}
+  - {fileID: 2757455528250640377}
+  - {fileID: 1230321455532165580}
+  - {fileID: 4618135469882810202}
+  - {fileID: 4524007182342770140}
+  - {fileID: 4675764734457591597}
+  - {fileID: 1867459187213094387}
+  - {fileID: 6210409936433454605}
+  - {fileID: 4505725215348732061}
+  - {fileID: 4068199412367200004}
+  - {fileID: 6493801341668935505}
+  - {fileID: 1329535542924288984}
+  - {fileID: 1889370131276913763}
+  - {fileID: 2963340421032553069}
+  - {fileID: 7187489349080627619}
+  - {fileID: 691483885780574473}
+  - {fileID: 6801016306697974112}
+  - {fileID: 8394763556752313147}
+  - {fileID: 6418573316151608934}
+  - {fileID: 7779620301887725532}
+  - {fileID: 4943015695016697821}
+  - {fileID: 3153916314050682314}
+  - {fileID: 1220971102300392949}
+  - {fileID: 2410180038680013711}
+  - {fileID: 1090535296598047665}
+  - {fileID: 5006363382902479381}
+  - {fileID: 5265758693265734884}
+  - {fileID: 3052829149911018012}
+  - {fileID: 6121231802889555180}
+  - {fileID: 2710535056256882593}
+  - {fileID: 7893617678586757947}
+  - {fileID: 6075491890117938053}
+  - {fileID: 2563352201846296555}
+  - {fileID: 3103481392911476036}
+  - {fileID: 3415779843145750190}
+  - {fileID: 2875991387695722904}
+  - {fileID: 302178467290533848}
+  - {fileID: 5263738159675107841}
+  - {fileID: 2068765735631931312}
+  - {fileID: 7289013904904873556}
+  - {fileID: 319705474747468528}
+  - {fileID: 4573619659231983676}
+  - {fileID: 2540638102373377704}
+  - {fileID: 2563564554593563282}
+  - {fileID: 6537794064926265527}
+  m_BlendShapeWeights: []
+  m_RootBone: {fileID: 4659644262277311365}
+  m_AABB:
+    m_Center: {x: -4.902979, y: -15.995474, z: 26.080355}
+    m_Extent: {x: 24.20376, y: 16.44456, z: 26.288267}
+  m_DirtyAABB: 0
+--- !u!1 &9004716436822922310
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6075491890117938053}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Foot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6075491890117938053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9004716436822922310}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.02929677, y: -0.07831308, z: -0.63688713, w: 0.7664095}
+  m_LocalPosition: {x: -0.17699575, y: -0.0000000047683715, z: 0.000000019967555}
+  m_LocalScale: {x: 0.99999994, y: 1.0000001, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2563352201846296555}
+  m_Father: {fileID: 7893617678586757947}
+  m_LocalEulerAnglesHint: {x: -8.317581, y: -4.79562, z: -79.10433}
+--- !u!1 &9019499006632900882
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7893617678586757947}
+  m_Layer: 0
+  m_Name: ValveBiped.Bip01_R_Calf
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7893617678586757947
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9019499006632900882}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.0000000064780465, y: 0.000000020555346, z: 0.35601923, w: 0.93447864}
+  m_LocalPosition: {x: -0.17590992, y: 0.000000014305114, z: -5.9604643e-10}
+  m_LocalScale: {x: 1, y: 1.0000002, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6075491890117938053}
+  m_Father: {fileID: 2710535056256882593}
+  m_LocalEulerAnglesHint: {x: -0.00000014490128, y: 0.0000024654191, z: 41.71184}

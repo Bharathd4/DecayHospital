@@ -5,17 +5,23 @@ public class Door : MonoBehaviour
 {
     public float smooth = 2f;
     public float DoorOpenAngle = 90f;
+    [SerializeField] private bool startsOpen;
 
     private bool open;
     private Quaternion closedRotation;
     private Quaternion openRotation;
+    private bool initialized;
 
-    private void Start()
+    private void Awake() => Initialize();
+
+    private void Initialize()
     {
+        if (initialized) return;
+        initialized = true;
         closedRotation = transform.localRotation;
-
-        openRotation = closedRotation *
+        openRotation = startsOpen ? closedRotation : closedRotation *
             Quaternion.Euler(0f, DoorOpenAngle, 0f);
+        open = startsOpen;
     }
 
     private void Update()
@@ -32,6 +38,7 @@ public class Door : MonoBehaviour
 
     public void OpenAutomatically()
     {
+        Initialize();
         open = true;
     }
 

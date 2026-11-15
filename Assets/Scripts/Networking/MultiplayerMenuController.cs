@@ -115,7 +115,7 @@ public class MultiplayerMenuController : MonoBehaviour
 
                 SetMobileControls(true);
 
-                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.lockState = Application.isMobilePlatform ? CursorLockMode.None : CursorLockMode.Locked;
                 Cursor.visible = false;
 
                 gameObject.SetActive(false);

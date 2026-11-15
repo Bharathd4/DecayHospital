@@ -68,7 +68,7 @@ public class NetworkPlayerSetup : NetworkBehaviour
         // Lock the cursor for the local player.
         if (isLocalPlayer)
         {
-            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.lockState = Application.isMobilePlatform ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = false;
         }
     }

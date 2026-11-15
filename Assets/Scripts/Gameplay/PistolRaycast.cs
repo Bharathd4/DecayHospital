@@ -114,6 +114,7 @@ public class PistolRaycast : MonoBehaviour
 
     public void Fire()
     {
+        if (GameOverlay.BlockInput) return;
         PlayerHealth ownerHealth = GetComponentInParent<PlayerHealth>();
         var loadout = ownerHealth != null ? ownerHealth.GetComponent<PlayerLoadout>() : null;
         if (loadout != null && (loadout.SecondarySelected || loadout.ShopOpen)) return;
@@ -126,7 +127,7 @@ public class PistolRaycast : MonoBehaviour
 
         if (currentAmmo <= 0)
         {
-            if (reserveAmmo <= 0 && !emergencyAmmoUsed && (loadout == null || !loadout.Unlocked || loadout.Magazine + loadout.Reserve == 0))
+            if (reserveAmmo <= 0 && !emergencyAmmoUsed && (loadout == null || !loadout.HasSecondaryAmmo))
             {
                 reserveAmmo = SurvivalBalance.EmergencyRounds;
                 emergencyAmmoUsed = true;
@@ -183,6 +184,7 @@ public class PistolRaycast : MonoBehaviour
 
     public void ReloadWeapon()
     {
+        if (GameOverlay.BlockInput) return;
         PlayerHealth ownerHealth = GetComponentInParent<PlayerHealth>();
         var loadout = ownerHealth != null ? ownerHealth.GetComponent<PlayerLoadout>() : null;
         if (loadout != null && (loadout.SecondarySelected || loadout.ShopOpen)) return;

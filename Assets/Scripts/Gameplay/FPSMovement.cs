@@ -19,8 +19,6 @@ public class FPSMovement : MonoBehaviour
 
     [Header("Weapon Animation")]
     [SerializeField] private Animator weaponAnimator;
-    [SerializeField, Min(0f)] private float weaponCameraClearance = 0.6f;
-    [SerializeField, Range(.5f, 1.5f)] private float weaponViewScale = .85f;
 
     private static readonly int IsWalkingHash =
         Animator.StringToHash("IsWalking");
@@ -34,19 +32,12 @@ public class FPSMovement : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-        // An unanimated parent keeps reload clips from overwriting this clearance.
-        if (weaponAnimator != null)
-        {
-            Transform weapon = weaponAnimator.transform;
-            var mount = new GameObject("Weapon Camera Clearance").transform;
-            mount.SetParent(weapon.parent, false);
-            weapon.SetParent(mount, false);
-            mount.localScale = Vector3.one * weaponViewScale;
-            Camera view = GetComponentInChildren<Camera>(true);
-            mount.position += (view != null ? view.transform.forward : mount.forward) * weaponCameraClearance;
-            // Keep the wrists below the frame after reducing the pistol's apparent size.
-            mount.localPosition += Vector3.down * .08f;
-        }
+        // The courtyard terrain contains short, steep ridges. The old 45-degree
+        // limit treated these like walls and required jumping to get unstuck.
+        controller.slopeLimit = 75f;
+        controller.stepOffset = .4f;
+        controller.minMoveDistance = 0f;
+
     }
 
     private void Start()
@@ -64,13 +55,13 @@ public class FPSMovement : MonoBehaviour
         if (pitch > 180f)
             pitch -= 360f;
 
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = Application.isMobilePlatform ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
     private void Update()
     {
-        if (GetComponent<PlayerLoadout>()?.ShopOpen == true) return;
+        if (GameOverlay.BlockInput || GetComponent<PlayerLoadout>()?.ShopOpen == true) return;
         HandleMovement();
         HandleCameraLook();
         HandleCursor();
@@ -95,28 +86,31 @@ public class FPSMovement : MonoBehaviour
 
         direction = Vector3.ClampMagnitude(direction, 1f);
 
-        if (controller.isGrounded && verticalVelocity < 0f)
+        bool supported = controller.isGrounded;
+        if (verticalVelocity <= 0f && Physics.SphereCast(
+            transform.position + Vector3.up * .35f, .2f, Vector3.down,
+            out RaycastHit ground, .5f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) &&
+            Vector3.Angle(ground.normal, Vector3.up) <= controller.slopeLimit)
+        {
+            supported = true;
+            direction = Vector3.ProjectOnPlane(direction, ground.normal).normalized * direction.magnitude;
+        }
+        bool touchJump = MobileInput.ConsumeJump();
+        if (supported && verticalVelocity <= 0f)
         {
             verticalVelocity = -2f;
-
-            if (Input.GetKeyDown(KeyCode.Space) ||
-                MobileInput.ConsumeJump())
-            {
-                verticalVelocity =
-                    Mathf.Sqrt(jumpHeight * -2f * gravity);
-            }
+            if (Input.GetKeyDown(KeyCode.Space) || touchJump)
+                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
-        else
-        {
-            MobileInput.ConsumeJump();
-            verticalVelocity += gravity * Time.deltaTime;
-        }
+        else verticalVelocity = Mathf.Max(-30f, verticalVelocity + gravity * Time.deltaTime);
 
         Vector3 velocity =
             direction * moveSpeed +
             Vector3.up * verticalVelocity;
 
-        controller.Move(velocity * Time.deltaTime);
+        CollisionFlags flags = controller.Move(velocity * Time.deltaTime);
+        if ((flags & CollisionFlags.Above) != 0 && verticalVelocity > 0f) verticalVelocity = 0f;
+        if ((flags & CollisionFlags.Below) != 0 && verticalVelocity < 0f) verticalVelocity = -2f;
     }
 
     private void UpdateWalkingAnimation()
@@ -154,10 +148,10 @@ public class FPSMovement : MonoBehaviour
         if (!Application.isMobilePlatform && Cursor.lockState == CursorLockMode.Locked)
         {
             float mouseX =
-                Input.GetAxis("Mouse X") * mouseSensitivity;
+                Input.GetAxis("Mouse X") * mouseSensitivity * GameOverlay.MouseMultiplier;
 
             float mouseY =
-                Input.GetAxis("Mouse Y") * mouseSensitivity;
+                Input.GetAxis("Mouse Y") * mouseSensitivity * GameOverlay.MouseMultiplier;
 
             ApplyLook(mouseX, mouseY);
         }
@@ -177,6 +171,7 @@ public class FPSMovement : MonoBehaviour
 
     private void HandleCursor()
     {
+        if (Application.isMobilePlatform) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             Cursor.lockState = CursorLockMode.None;
@@ -185,7 +180,7 @@ public class FPSMovement : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
-            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.lockState = Application.isMobilePlatform ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = false;
         }
     }

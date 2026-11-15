@@ -14,7 +14,7 @@ public static class AndroidPreparation
     public static void Prepare()
     {
         var paths = new HashSet<string>(AssetDatabase.GetDependencies("Assets/Hopital_main_map.unity", true));
-        foreach(var guid in AssetDatabase.FindAssets("t:Texture2D", new[]{"Assets/Art/Weapons/Fennec","Assets/Resources"})) paths.Add(AssetDatabase.GUIDToAssetPath(guid));
+        foreach(var guid in AssetDatabase.FindAssets("t:Texture2D", new[]{"Assets/Art/Weapons/Fennec","Assets/Art/Weapons/PistolRebuilt","Assets/Art/Enemies","Assets/Resources"})) paths.Add(AssetDatabase.GUIDToAssetPath(guid));
         int count=0;
         AssetDatabase.StartAssetEditing();
         try
@@ -26,7 +26,6 @@ public static class AndroidPreparation
                 if(importer==null)continue;
                 bool important=path.Contains("/UI/") || path.Contains("/Weapons/") || importer.textureType==TextureImporterType.Sprite || path.Contains("TextMesh");
                 int cap=important?1024:512;
-                importer.maxTextureSize=Mathf.Min(importer.maxTextureSize,cap);
                 importer.textureCompression=TextureImporterCompression.Compressed;
                 importer.compressionQuality=50;
                 importer.isReadable=false;

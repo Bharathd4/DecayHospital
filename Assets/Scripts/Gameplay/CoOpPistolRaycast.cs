@@ -110,6 +110,7 @@ public class CoOpPistolRaycast : NetworkBehaviour
 
     public void Fire()
     {
+        if (GameOverlay.BlockInput) return;
         PlayerHealth ownerHealth = GetComponentInParent<PlayerHealth>();
         var loadout = ownerHealth != null ? ownerHealth.GetComponent<PlayerLoadout>() : null;
         if (loadout != null && (loadout.SecondarySelected || loadout.ShopOpen)) return;
@@ -122,7 +123,7 @@ public class CoOpPistolRaycast : NetworkBehaviour
 
         if (currentAmmo <= 0)
         {
-            if (reserveAmmo <= 0 && !emergencyAmmoUsed && (loadout == null || !loadout.Unlocked || loadout.Magazine + loadout.Reserve == 0))
+            if (reserveAmmo <= 0 && !emergencyAmmoUsed && (loadout == null || !loadout.HasSecondaryAmmo))
             {
                 reserveAmmo = SurvivalBalance.EmergencyRounds;
                 emergencyAmmoUsed = true;
@@ -185,6 +186,7 @@ public class CoOpPistolRaycast : NetworkBehaviour
 
     public void ReloadWeapon()
     {
+        if (GameOverlay.BlockInput) return;
         PlayerHealth ownerHealth = GetComponentInParent<PlayerHealth>();
         var loadout = ownerHealth != null ? ownerHealth.GetComponent<PlayerLoadout>() : null;
         if (loadout != null && (loadout.SecondarySelected || loadout.ShopOpen)) return;

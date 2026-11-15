@@ -6,26 +6,28 @@ public class PlayerHealthUI : MonoBehaviour
     public PlayerHealth playerHealth;
     public static PlayerHealthUI Local { get; private set; }
     public static string SurvivalRules =>
-        "<b><color=#FFB847>SURVIVE THE HOSPITAL</color></b>\n" +
-        "Clear all 5 waves, including the final boss, to win.\n" +
-        "Enemies per wave: 8 / 12 / 18 / 23 / 28.\n" +
-        "Runners join in wave 2; Brutes in wave 3.\n\n" +
-        "<b><color=#FFB847>SOLO & CO-OP</color></b>\n" +
-        $"Solo: death ends your run. Co-op: up to {SurvivalBalance.MaxPlayers} players; a full team wipe ends the run.\n" +
-        "Enemy health scales with players at wave start.\n" +
-        "Wave clears fully heal survivors. Fallen teammates return before the next wave.\n" +
-        "Clear the final wave with a survivor to win for the team.";
+        "<b><color=#FFB847>CLEAR ALL 5 WAVES</color></b>\n" +
+        "Enemies: 8 / 12 / 18 / 23 / 28 per wave.\n" +
+        "Mixed enemies spawn indoors and outdoors; some guard rooms.\n" +
+        "Walkers, runners and brutes attack at close range.\n" +
+        "Runners arrive in wave 2, Brutes in wave 3.\n" +
+        "Wave 5 includes the outdoor Poison Zombie boss.\n\n" +
+        "<b><color=#FFB847>SOLO OR UP TO 4 PLAYERS</color></b>\n" +
+        "Solo death or a full team wipe ends the run.\n" +
+        "Co-op enemy health scales at each wave start.\n" +
+        "Clearing a wave heals survivors; dead teammates return for the next wave.\n" +
+        "Kill every enemy in wave 5 to win as a team.";
 
     public static string SupplyRules =>
-        "<b><color=#FFB847>EARN & RESUPPLY</color></b>\n" +
-        $"Kill credits: Walker {SurvivalBalance.Reward(0)}, Runner {SurvivalBalance.Reward(1)}, Brute {SurvivalBalance.Reward(2)}, Boss {SurvivalBalance.Reward(3)}.\n" +
-        $"Kills also restore up to {SurvivalBalance.KillHealing} health and {SurvivalBalance.KillAmmo} pistol round.\n" +
-        "Pistol ammo is replenished for each wave.\n\n" +
-        "<b><color=#FFB847>BETWEEN-WAVE LOCKER</color></b>\n" +
-        $"25 seconds to shop. First break: +{SurvivalBalance.WeaponCost} credits each; later breaks: +{SurvivalBalance.BreakCredits}.\n" +
-        $"Scoped Fennec: {SurvivalBalance.WeaponCost} credits (affordable before wave 2). Ammo: +{SurvivalBalance.AmmoPack} for {SurvivalBalance.AmmoCost}.\n" +
-        $"Both guns: +10% damage per upgrade, max {SurvivalBalance.MaxUpgrades}; costs {SurvivalBalance.FirstUpgradeCost}, then {SurvivalBalance.SecondUpgradeCost}.\n" +
-        "Credits are personal. Purchases last this run.";
+        "<b><color=#FFB847>KILLS & AMMUNITION</color></b>\n" +
+        $"Credits: Walker {SurvivalBalance.Reward(0)}, Runner {SurvivalBalance.Reward(1)}, Brute {SurvivalBalance.Reward(2)}, Boss {SurvivalBalance.Reward(3)}.\n" +
+        $"Each kill restores up to {SurvivalBalance.KillHealing} health + {SurvivalBalance.KillAmmo} pistol round.\n" +
+        "Pistol ammo tops up each wave. Both guns empty? Fire the pistol for 6 emergency rounds, once per wave.\n\n" +
+        "<b><color=#FFB847>25-SECOND SUPPLY BREAK</color></b>\n" +
+        $"Bonus: {SurvivalBalance.WeaponCost} credits after wave 1; {SurvivalBalance.BreakCredits} after later waves.\n" +
+        $"Fennec + scope: {SurvivalBalance.WeaponCost} credits. Ammo: {SurvivalBalance.AmmoPack} rounds / {SurvivalBalance.AmmoCost}.\n" +
+        $"Damage upgrades: {SurvivalBalance.FirstUpgradeCost}, then {SurvivalBalance.SecondUpgradeCost} credits; +10% each to both weapons (max 2).\n" +
+        "Credits are personal; score is shared. Purchases last only this run.";
 
     public static string ControlsText => Application.platform == RuntimePlatform.Android
         ? "<b>TOUCH CONTROLS</b>  Hold arrows to move; drag the right half to look.\n" +
@@ -44,6 +46,7 @@ public class PlayerHealthUI : MonoBehaviour
     float previousHealth = -1f, damageUntil, hitUntil, rewardUntil, bannerUntil, nextBossScan;
     int previousWave, previousCompleted;
     string reward, banner, bannerDetail;
+    int rewardKills, rewardCredits, rewardAmmo; float rewardHealing, rewardStarted; bool bossReward;
     ZombieHealth soloBoss;
     CoOpZombieHealth coopBoss;
     GameObject mobileControls, localCrosshair, menuCrosshair;
@@ -63,8 +66,15 @@ public class PlayerHealthUI : MonoBehaviour
     public void ShowHit() { hitUntil = Time.unscaledTime + 0.16f; }
     public void ShowReward(int points, float healing, int ammo)
     {
-        reward = $"+{points} POINTS   /   +{healing:0} HP   /   +{ammo} AMMO";
-        rewardUntil = Time.unscaledTime + 1.8f;
+        bool chain=Time.unscaledTime<rewardUntil;
+        rewardKills=chain?rewardKills+1:1;rewardCredits=chain?rewardCredits+points:points;
+        rewardHealing=chain?rewardHealing+healing:healing;rewardAmmo=chain?rewardAmmo+ammo:ammo;
+        bossReward=(chain&&bossReward)||points>=SurvivalBalance.Reward(3);
+        reward = $"+{rewardCredits} CREDITS";
+        if(rewardHealing>0)reward+=$"   +{rewardHealing:0} HEALTH";
+        if(rewardAmmo>0)reward+=$"   +{rewardAmmo} PISTOL AMMO";
+        rewardStarted=Time.unscaledTime;rewardUntil=Time.unscaledTime+2.4f;
+        hitUntil=Time.unscaledTime+.22f;
     }
 
     void Update()
@@ -163,6 +173,7 @@ public class PlayerHealthUI : MonoBehaviour
         float w = Screen.width / scale, h = Screen.height / scale;
         GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
         GUI.depth = -20;
+        if (GameOverlay.IsOpen) { GUI.matrix=old; return; }
         if (manager.RunEnded || playerHealth.IsDead)
             DrawResults(manager, w, h);
         else
@@ -202,7 +213,7 @@ public class PlayerHealthUI : MonoBehaviour
         bool secondary = loadout != null && loadout.SecondarySelected;
         if (secondary) { ammo = loadout.Magazine; reserve = loadout.Reserve; reloading = loadout.Reloading; }
         Panel(new Rect(w / 2 + 16, bottom, 244, 76));
-        Label(new Rect(w / 2 + 34, bottom + 4, 208, 22), secondary ? "SCOPED FENNEC / RESERVE" : "PISTOL / RESERVE", small, Muted);
+        Label(new Rect(w / 2 + 34, bottom + 4, 208, 22), secondary ? loadout.WeaponName + " / RESERVE" : "PISTOL / RESERVE", small, Muted);
         Label(new Rect(w / 2 + 34, bottom + 25, 208, 37), reloading ? "RELOADING..." : $"{ammo:00}  /  {reserve:000}", number, ammo == 0 ? Amber : Color.white);
 
 
@@ -220,8 +231,27 @@ public class PlayerHealthUI : MonoBehaviour
             Label(new Rect(0, h * .24f, w, 48), banner, heading, Amber, TextAnchor.MiddleCenter);
             Label(new Rect(0, h * .24f + 45, w, 28), bannerDetail, small, Color.white, TextAnchor.MiddleCenter);
         }
-        if (Time.unscaledTime < rewardUntil)
-            Label(new Rect(0, h * .59f, w, 32), reward, body, Mint, TextAnchor.MiddleCenter);
+        if (GameOverlay.KillFeedback && Time.unscaledTime < rewardUntil)
+        {
+            float age=Time.unscaledTime-rewardStarted;
+            float alpha=Mathf.Clamp01((rewardUntil-Time.unscaledTime)/.5f);
+            float entrance=Mathf.Clamp01(age/.2f);
+            float rise=GameOverlay.ReducedEffects?0:10f*(1-entrance)-Mathf.Min(age,1.5f)*4f;
+            float cx=w/2-260,cy=h*.65f+rise;
+            string badge=bossReward?"NIGHTMARE ENDED":rewardKills>=12?"HOSPITAL REAPER":rewardKills>=8?"UNSTOPPABLE":rewardKills>=5?"RAMPAGE":rewardKills==4?"RELENTLESS":rewardKills==3?"TRIPLE KILL":rewardKills==2?"DOUBLE KILL":"ELIMINATED";
+            if(rewardKills>1)badge+=$"  /  {rewardKills}";
+            Color prior=GUI.color;GUI.color=new Color(1,1,1,alpha);
+            Matrix4x4 rewardMatrix=GUI.matrix;
+            if(!GameOverlay.ReducedEffects)
+                GUIUtility.ScaleAroundPivot(Vector2.one*(1f+.12f*Mathf.Sin(entrance*Mathf.PI)),new Vector2(w/2,cy+28));
+            // Text-only feedback: a small shadow keeps it readable without covering the world.
+            Label(new Rect(cx+1,cy+2,520,36),badge,number,new Color(0,0,0,.8f),TextAnchor.MiddleCenter);
+            Label(new Rect(cx,cy,520,36),badge,number,bossReward||rewardKills>=3?Amber:Color.white,TextAnchor.MiddleCenter);
+            Label(new Rect(cx+1,cy+37,520,25),reward,small,new Color(0,0,0,.8f),TextAnchor.MiddleCenter);
+            Label(new Rect(cx,cy+35,520,25),reward,small,Mint,TextAnchor.MiddleCenter);
+            GUI.matrix=rewardMatrix;
+            GUI.color=prior;
+        }
         if (Time.unscaledTime < hitUntil)
         {
             Matrix4x4 before = GUI.matrix;
@@ -245,7 +275,7 @@ public class PlayerHealthUI : MonoBehaviour
             Fill(new Rect(center.x-thickness/2,center.y+gap,thickness,radius-gap), Color.white);
             GUI.matrix = before;
         }
-        if (Time.unscaledTime < damageUntil)
+        if (!GameOverlay.ReducedEffects && Time.unscaledTime < damageUntil)
         {
             Color flash = new Color(1f,.12f,.08f, .45f * (damageUntil-Time.unscaledTime)/.35f);
             Fill(new Rect(0,0,w,12),flash); Fill(new Rect(0,h-12,w,12),flash);

@@ -260,19 +260,13 @@ public class WaveManager : NetworkBehaviour
 
     private bool SpawnSoloZombie()
     {
-        Transform point = GetRandomSpawnPoint();
-
-        if (point == null)
-            return false;
-
-        bool isBoss =
-            currentWave == zombiesPerWave.Length &&
-            zombiesToSpawn == 1;
+        bool isBoss = currentWave == zombiesPerWave.Length && zombiesToSpawn == 1;
+        if (!TryGetSpawnPosition(isBoss, out Vector3 point)) return false;
 
         GameObject zombie = Instantiate(
             zombiePrefab,
-            point.position,
-            point.rotation
+            point,
+            Quaternion.Euler(0f, Random.Range(0f,360f), 0f)
         );
 
         zombie.name = isBoss ? "Hospital_Boss" : "Zombie";
@@ -443,19 +437,13 @@ public class WaveManager : NetworkBehaviour
         if (!IsServer)
             return false;
 
-        Transform point = GetRandomSpawnPoint();
-
-        if (point == null)
-            return false;
-
-        bool isBoss =
-            currentWave == zombiesPerWave.Length &&
-            zombiesToSpawn == 1;
+        bool isBoss = currentWave == zombiesPerWave.Length && zombiesToSpawn == 1;
+        if (!TryGetSpawnPosition(isBoss, out Vector3 point)) return false;
 
         GameObject zombie = Instantiate(
             coOpZombiePrefab,
-            point.position,
-            point.rotation
+            point,
+            Quaternion.Euler(0f, Random.Range(0f,360f), 0f)
         );
 
         NetworkObject networkObject =
@@ -558,8 +546,15 @@ public class WaveManager : NetworkBehaviour
 
     private bool returningToMenu;
 
+    [ClientRpc]
+    public void HostLeavingClientRpc()
+    {
+        if(!IsServer)GameOverlay.Instance?.BeginLeave("The host ended this session. Returning to the main menu...");
+    }
+
     public void ReturnToMainMenu()
     {
+        if(GameOverlay.Instance!=null){GameOverlay.Instance.BeginLeave();return;}
         if (returningToMenu) return;
         returningToMenu = true;
         PlayerHealth localPlayer = PlayerHealth.FindLocalPlayer();
@@ -615,49 +610,11 @@ public class WaveManager : NetworkBehaviour
 
     // ---------------- SHARED HELPERS ----------------
 
-    private Transform GetRandomSpawnPoint()
+    private ZombieSpawnSampler spawnSampler;
+    private bool TryGetSpawnPosition(bool boss, out Vector3 point)
     {
-        var indoor = new System.Collections.Generic.List<Transform>();
-        var outdoor = new System.Collections.Generic.List<Transform>();
-        var hiddenIndoor = new System.Collections.Generic.List<Transform>();
-        var hiddenOutdoor = new System.Collections.Generic.List<Transform>();
-        var players = FindObjectsByType<PlayerHealth>();
-        var path = new UnityEngine.AI.NavMeshPath();
-        foreach (var group in new[] { spawnPoints, indoorSpawnPoints })
-        {
-            if (group == null) continue;
-            bool inside = group == indoorSpawnPoints;
-            foreach (var point in group)
-            {
-                if (point == null) continue;
-                bool reachable = false, tooClose = false, visible = false;
-                foreach (var health in players)
-                {
-                    if (health.IsDead || !health.gameObject.activeInHierarchy || (IsSpawned && !health.IsSpawned)) continue;
-                    if (Vector3.Distance(point.position, health.transform.position) < 10f) { tooClose = true; break; }
-                    if (UnityEngine.AI.NavMesh.SamplePosition(health.transform.position, out var destination, 3f, UnityEngine.AI.NavMesh.AllAreas) &&
-                        UnityEngine.AI.NavMesh.CalculatePath(point.position, destination.position, UnityEngine.AI.NavMesh.AllAreas, path) &&
-                        path.status == UnityEngine.AI.NavMeshPathStatus.PathComplete) reachable = true;
-                    var camera = health.GetComponentInChildren<Camera>(true);
-                    if (camera != null)
-                    {
-                        Vector3 target = point.position + Vector3.up;
-                        Vector3 viewport = camera.WorldToViewportPoint(target);
-                        if (viewport.z > 0 && viewport.x > 0 && viewport.x < 1 && viewport.y > 0 && viewport.y < 1 &&
-                            !Physics.Linecast(camera.transform.position, target, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) visible = true;
-                    }
-                }
-                if (tooClose || !reachable) continue;
-                (inside ? indoor : outdoor).Add(point);
-                if (!visible) (inside ? hiddenIndoor : hiddenOutdoor).Add(point);
-            }
-        }
-        // Prefer concealed positions. Keep a distant reachable fallback so looking
-        // across an open courtyard cannot prevent a wave from completing.
-        if (hiddenIndoor.Count + hiddenOutdoor.Count > 0) { indoor = hiddenIndoor; outdoor = hiddenOutdoor; }
-        var choices = indoor.Count > 0 && (outdoor.Count == 0 || Random.value < .5f) ? indoor : outdoor;
-        // No unsafe fallback: the spawn loop retries without consuming an enemy.
-        return choices.Count == 0 ? null : choices[Random.Range(0, choices.Count)];
+        if (spawnSampler == null) spawnSampler = new ZombieSpawnSampler(spawnPoints, indoorSpawnPoints);
+        return spawnSampler.TryChoose(boss, FindObjectsByType<PlayerHealth>(), IsSpawned, out point);
     }
 
     // ---------------- NETWORK VALUE REFRESH ----------------

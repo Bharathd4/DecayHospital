@@ -87,8 +87,8 @@ public class MenuController : MonoBehaviour
 
         var title = AddLabel(overviewPanel.transform, "SURVIVAL BRIEFING", new Vector2(.08f,.85f), new Vector2(.92f,.94f), 48);
         title.fontStyle = TMPro.FontStyles.Bold;
-        var left = AddLabel(overviewPanel.transform, PlayerHealthUI.SurvivalRules, new Vector2(.08f,.30f), new Vector2(.48f,.82f), 32);
-        var right = AddLabel(overviewPanel.transform, PlayerHealthUI.SupplyRules, new Vector2(.52f,.30f), new Vector2(.92f,.82f), 32);
+        var left = AddLabel(overviewPanel.transform, PlayerHealthUI.SurvivalRules, new Vector2(.07f,.27f), new Vector2(.49f,.82f), 32);
+        var right = AddLabel(overviewPanel.transform, PlayerHealthUI.SupplyRules, new Vector2(.51f,.27f), new Vector2(.93f,.82f), 32);
         foreach (var body in new[] { left, right })
         {
             body.alignment = TMPro.TextAlignmentOptions.TopLeft;
@@ -262,7 +262,7 @@ public class MenuController : MonoBehaviour
 
         SetMobileControls(true);
 
-        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.lockState = Application.isMobilePlatform ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = false;
     }
 

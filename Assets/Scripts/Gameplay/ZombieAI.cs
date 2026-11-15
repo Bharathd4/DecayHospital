@@ -36,9 +36,15 @@ public class ZombieAI : MonoBehaviour
     private Vector3 lastPosition;
     private int configuredVariant;
     private Vector3 originalVisualScale;
+    bool guarding, alerted;
+    float guardUntil, previousHealth = -1;
+    Vector3 approachOffset;
+    NavMeshPath approachPath;
 
     private void Awake()
     {
+        if (GetComponent<ZombieAppearance>() == null) gameObject.AddComponent<ZombieAppearance>();
+        approachPath = new NavMeshPath();
         agent = GetComponent<NavMeshAgent>();
         networkObject = GetComponent<NetworkObject>();
         var visualAnimator = GetComponentInChildren<Animator>();
@@ -50,6 +56,13 @@ public class ZombieAI : MonoBehaviour
     private void Start()
     {
         ApplyMovementSettings();
+        float angle = Random.Range(0f, Mathf.PI * 2f);
+        approachOffset = new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle)) * Random.Range(2f,4f);
+        var hp = GetComponent<ZombieHealth>(); var netHp = GetComponent<CoOpZombieHealth>();
+        float max = netHp != null ? netHp.MaxHealth : hp != null ? hp.MaxHealth : 100;
+        guarding = max < SurvivalBalance.BossHealth && Random.value < .65f &&
+            Physics.Raycast(transform.position + Vector3.up * .8f, Vector3.up, 20f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        guardUntil = Time.time + 120f;
 
         lastPosition = transform.position;
         RefreshTarget();
@@ -133,6 +146,8 @@ public class ZombieAI : MonoBehaviour
         nextTargetRefresh =
             Time.time + targetRefreshInterval;
     }
+
+    public int VisualVariant => configuredVariant;
 
     public void ConfigureVariant(int kind)
     {
@@ -218,7 +233,21 @@ public class ZombieAI : MonoBehaviour
             player.position
         );
 
-        if (distance > detectionRange)
+        var soloHealth = GetComponent<ZombieHealth>(); var coopHealth = GetComponent<CoOpZombieHealth>();
+        float hp = coopHealth != null ? coopHealth.CurrentHealth : soloHealth != null ? soloHealth.CurrentHealth : 100;
+        if (previousHealth >= 0 && hp < previousHealth) alerted = true;
+        previousHealth = hp;
+        if (guarding && !alerted)
+        {
+            Vector3 eye = transform.position + Vector3.up * .5f;
+            Vector3 target = player.position + Vector3.up;
+            bool seesPlayer = distance < 8f && (!Physics.Linecast(eye,target,out var sight,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore) || sight.transform.IsChildOf(player));
+            alerted = seesPlayer || Time.time >= guardUntil;
+            if (!alerted) { agent.isStopped = true; if(agent.hasPath)agent.ResetPath(); return; }
+        }
+
+        // Wave enemies must keep approaching from the expanded spawn area.
+        if (distance > detectionRange && (WaveManager.Instance == null || !WaveManager.Instance.RunActive))
         {
             agent.isStopped = true;
             if (agent.hasPath) agent.ResetPath();
@@ -236,17 +265,14 @@ public class ZombieAI : MonoBehaviour
         {
             agent.isStopped = false;
 
-            // Update destination without unnecessarily
-            // recalculating the path every frame.
-            if (Time.time >= nextPathUpdate && !agent.pathPending &&
-                (!agent.hasPath ||
-                 Vector3.Distance(
-                     agent.destination,
-                     player.position
-                 ) > 0.5f))
+            if (Time.time >= nextPathUpdate && !agent.pathPending)
             {
-                nextPathUpdate = Time.time + .25f;
-                agent.SetDestination(player.position);
+                nextPathUpdate = Time.time + Random.Range(.35f,.65f);
+                Vector3 destination = player.position;
+                if (distance > 6f && NavMesh.SamplePosition(player.position + approachOffset,out var spread,2f,NavMesh.AllAreas) &&
+                    agent.CalculatePath(spread.position,approachPath) && approachPath.status == NavMeshPathStatus.PathComplete)
+                    destination = spread.position;
+                agent.SetDestination(destination);
             }
 
             CheckIfStuck();
